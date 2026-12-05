@@ -1,0 +1,20 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
+# Cloned repositories are their own git repos
+repos/*
+!repos/.gitkeep
