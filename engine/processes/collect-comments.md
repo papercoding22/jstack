@@ -2,10 +2,11 @@
 id: "collect-comments"
 name: "Collect Comments"
 description: "Ask a person for a batch of comments and record each as one row in a table"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Collect Comments
@@ -44,8 +45,6 @@ The task gives a value for each name.
 | Output | comments | yes | The rows added: one for each comment, with its ID and the round |
 
 ## Steps
-
-Record the start and result of each step in the process handoff.
 
 | ID | Step | Result |
 |---|---|---|

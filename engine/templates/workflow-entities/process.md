@@ -6,6 +6,7 @@ version: 1
 status: draft                       # Definition status: draft | active | deprecated
 needsPerson: false                  # true: the process asks a person questions
 delegate: false                     # true: a sub-agent may run it. Needs needsPerson: false
+changesCode: false                  # true: it changes code and commits. The executor's code rules apply
 ---
 
 <!--
@@ -47,15 +48,13 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | {{step-id}} | {{what to do}} | {{what exists when the step is done}} |
 
 ## Rules
 
-- {{rule, or "None."}}
+- {{rule, or "None."}} Do not repeat the rules in executor.md.
 
 ## Acceptance criteria
 

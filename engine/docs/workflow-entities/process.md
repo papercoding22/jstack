@@ -48,6 +48,7 @@ Think of `process` as a database table. Each process file is one row. The values
 | `version` | integer, from 1 | yes | | Raise it when the definition changes |
 | `status` | `draft`, `active`, `deprecated` | yes | | State of the definition, not of a run |
 | `needsPerson` | boolean | yes | | Whether it asks a person questions |
+| `changesCode` | boolean | yes | | Whether it changes code and commits. If true, the executor follows [its code rules](../../executor.md#when-the-process-changes-code) |
 | `delegate` | boolean | yes | | Whether a sub-agent may run it instead of the main session. It must not need a person, and it should not change anything outside its outputs. See [Delegation](#delegation) |
 
 Example row:
@@ -60,6 +61,7 @@ version: 1
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ```
 
 Relationships: one process can be used by many tasks. Each task uses exactly one process.

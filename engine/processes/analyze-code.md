@@ -2,10 +2,11 @@
 id: "analyze-code"
 name: "Analyze Code"
 description: "Read the parts of a codebase that matter for a piece of work and record what they do"
-version: 2
+version: 3
 status: draft
 needsPerson: false
 delegate: true
+changesCode: false
 ---
 
 # Analyze Code
@@ -46,8 +47,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | map | Find the entry points for `focus`, such as routes, screens and components, using search | List of files to read |
@@ -63,7 +62,6 @@ Record the start and result of each step in the process handoff.
 - Do not guess behavior from names. If it needs running to know, record it as unknown.
 - Read only code that relates to `focus`. If more seems needed, record it as not covered and say why. Do not read it.
 - Do not copy large blocks of code into the handoff.
-- Never ask a person. A later task asks questions. If you cannot go on, set the status to `waiting_for_input`, keep the question in the handoff and stop.
 
 Example: "Product list table header cells are built by `ColumnHeader` (src/components/ColumnHeader.tsx, lines 12-40)."
 

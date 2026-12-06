@@ -2,10 +2,11 @@
 id: "run-manual-check"
 name: "Run Manual Check"
 description: "Guide a person through one manual check, record the result and fix a defect if it fails"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: true
 ---
 
 # Run Manual Check
@@ -48,14 +49,12 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | prepare | Tell the person how to start the app and set up the data from `setup`. Wait until the person says it is ready | Ready |
 | guide | Give the steps of `check` and the expected result. Ask the person: pass or fail, and what was seen. Wait | Observation |
 | record | Record the answer in the handoff, in the person's words | `result` |
-| fix | If it failed, record the defect, then fix it with the smallest change. Add a test if one can catch it. Run `commands` and compare with `baseline` | Fix checked |
+| fix | If it passed, skip this step, `commit` and `repeat`. If it failed, record the defect, then fix it with the smallest change. Add a test if one can catch it. Run `commands` and compare with `baseline` | Fix checked |
 | commit | If the checks are no worse than the baseline, make one commit that follows `commitStyle` | `changes` |
 | repeat | After a fix, ask the person to repeat the check from the start. Record the new answer in `result` | Final `result` |
 
@@ -64,11 +63,7 @@ Record the start and result of each step in the process handoff.
 - Give one step at a time if the check is long. Do not guess what the person saw.
 - Never mark a check passed on your own. Only the person's answer counts.
 - A check is repeated in full after a fix, not only the failing step.
-- If the check still fails after the fix, set the status to `failed` and record the defect again. The orchestrator starts a new attempt, up to 2 retries.
-- If the fix needs a change to the spec or the plan, stop and ask the person.
-- A check worse than the baseline after a fix is a failed attempt. Do not commit.
-- Commit messages never contain check, work item or criteria IDs, or the name of this tool or the process. Never push, amend or rebase.
-- If the person leaves, set the status to `waiting_for_input` and keep the question in the handoff.
+- If the check still fails after the fix, set the status to `failed` and record the defect again.
 
 Example: "Press Tab until the price header is focused, then press Enter. Expected: the list sorts lowest price first. Did that happen?"
 

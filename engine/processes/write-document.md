@@ -2,10 +2,11 @@
 id: "write-document"
 name: "Write Document"
 description: "Write a document from a template using only information that has a source"
-version: 1
+version: 2
 status: draft
 needsPerson: false
 delegate: false
+changesCode: false
 ---
 
 # Write Document
@@ -42,8 +43,6 @@ The task gives a value for each name.
 | Output | document | yes | The finished document, saved where the task says |
 
 ## Steps
-
-Record the start and result of each step in the process handoff.
 
 | ID | Step | Result |
 |---|---|---|

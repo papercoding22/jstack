@@ -2,10 +2,11 @@
 id: "find-repo"
 name: "Find Repo"
 description: "Check that a repository is available on disk and record its branch and commit"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Find Repo
@@ -43,8 +44,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | check | Check that `repoPath` exists and is a git repository | Found or missing |
@@ -57,7 +56,6 @@ Record the start and result of each step in the process handoff.
 - Only look. Do not clone, fetch, pull, check out, edit or run anything in the repository.
 - Do not guess a path. If `repoPath` is missing, ask.
 - Record uncommitted changes as they are. Do not hide them.
-- If the person leaves, set the status to `waiting_for_input` and keep the request in the handoff.
 
 Example: "repos/admin is missing. Please clone the admin app there."
 

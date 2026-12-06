@@ -2,10 +2,11 @@
 id: "check-document"
 name: "Check Document"
 description: "Check a document against a list of criteria and fix the gaps that can be fixed"
-version: 2
+version: 3
 status: draft
 needsPerson: false
 delegate: true
+changesCode: false
 ---
 
 # Check Document
@@ -45,8 +46,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | structure | If `template` is given, check that the document has every section | Missing sections found |
@@ -62,7 +61,6 @@ Record the start and result of each step in the process handoff.
 - If a fix needs a decision or new information, do not fix it. Record it as an open question.
 - A failed criterion stays failed until the recheck passes.
 - Do not approve the document. A person does.
-- Never ask a person. Record what needs a decision as an open question. If you cannot go on, set the status to `waiting_for_input`, keep the question in the handoff and stop.
 
 Example: "Each acceptance criterion can be checked as pass or fail: fail. AC-4 says 'works well'. Fixed: rewritten with a result that can be checked."
 

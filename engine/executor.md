@@ -13,6 +13,7 @@
 - [Run a process](#run-a-process)
 - [Update the handoff](#update-the-handoff)
 - [Ask a person](#ask-a-person)
+- [When the process changes code](#when-the-process-changes-code)
 - [Finish](#finish)
 - [Fail](#fail)
 - [Resume](#resume)
@@ -76,6 +77,8 @@ Add to these sections. To correct an entry, add a new one that names the entry i
 
 ## Ask a person
 
+Ask only if the process has `needsPerson: true`. If it has `needsPerson: false` and you cannot go on without an answer, write the question in the handoff, set the status to `waiting_for_input` and stop. A later task asks.
+
 1. Write every pending question and its proposed answer to the handoff **before** asking.
 2. Set the handoff `status` to `waiting_for_input`. Tell the orchestrator, which sets the run to `waiting_for_input`.
 3. Ask in small groups, blocking questions first. Give a proposed answer and its reason with each.
@@ -84,6 +87,17 @@ Add to these sections. To correct an entry, add a new one that names the entry i
 6. When all required answers are in, set `status` back to `running`.
 
 If the person leaves, nothing is lost: the questions and proposals are already in the handoff.
+
+## When the process changes code
+
+These rules apply to every process with `changesCode: true`.
+
+- On a retry, read the handoff of the failed attempt and the current changes on the branch first. Continue from that work. Do not start over.
+- Never change the spec or the plan. If the change needs a different spec or plan, stop and ask a person.
+- Never skip, delete or weaken a test to make a check pass.
+- If any check is worse than the baseline, do not commit. Set the status to `failed` and record what failed.
+- Write the commit message for a reader of the repository. Never put a work item, finding, comment, check or criterion ID in it, or a reviewer's name, or the name of the engine or the process.
+- Make local commits only. Never push, pull, amend, rebase, reset or force anything.
 
 ## Finish
 

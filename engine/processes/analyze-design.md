@@ -2,10 +2,11 @@
 id: "analyze-design"
 name: "Analyze Design"
 description: "Read design sources and record the screens, states and components they show"
-version: 2
+version: 3
 status: draft
 needsPerson: false
 delegate: true
+changesCode: false
 ---
 
 # Analyze Design
@@ -45,8 +46,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | read | Open each part in `designs`, and nothing else | Notes per frame |
@@ -62,7 +61,6 @@ Record the start and result of each step in the process handoff.
 - Give each row the frame or page it came from.
 - If two frames disagree, record both and mark the conflict. Do not choose.
 - Use the design tools you were given. If a frame cannot be opened, record it as not read and say why. Do not guess its content.
-- Never ask a person. A later task asks questions. If you cannot go on, set the status to `waiting_for_input`, keep the question in the handoff and stop.
 
 Example: "Product list | empty | Missing from design".
 

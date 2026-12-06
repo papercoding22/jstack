@@ -2,10 +2,11 @@
 id: "run-checks"
 name: "Run Checks"
 description: "Run a list of commands in a repository and record the results, optionally compared with a baseline"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Run Checks
@@ -45,8 +46,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | run | Run each command in `commands`, in order | Raw outcome per command |
@@ -61,7 +60,6 @@ Record the start and result of each step in the process handoff.
 - Do not install dependencies unless the person agreed. If a command cannot run, record why.
 - A result is "worse" if there are more failures than the baseline, or a check that passed now fails.
 - Keep each summary short: the failing names and the first error.
-- If the person leaves, set the status to `waiting_for_input` and keep the question in the handoff.
 
 Example: "Type check: fail, 2 errors, `ProductTable.tsx` line 40 and 57. Baseline: pass. Result: worse."
 

@@ -2,10 +2,11 @@
 id: "create-branch"
 name: "Create Branch"
 description: "Create a local branch in a repository to work on"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Create Branch
@@ -44,8 +45,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | check | Check that the working tree has no uncommitted changes, and whether `branchName` already exists | State of the repo |
@@ -58,7 +57,6 @@ Record the start and result of each step in the process handoff.
 - Create a local branch only. Never push, pull, fetch, reset, stash, delete or rebase.
 - Never discard or move uncommitted changes. Ask.
 - If the branch exists, ask. A resumed run may need to reuse it.
-- If the person leaves, set the status to `waiting_for_input` and keep the question in the handoff.
 
 Example: "The branch `feature/add-price-sort-product-list` exists. Reuse it, or choose another name?"
 

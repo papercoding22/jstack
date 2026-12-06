@@ -2,10 +2,11 @@
 id: "handle-comment"
 name: "Handle Comment"
 description: "Decide what one review comment asks for, then fix it with a commit or draft a reply"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: true
 ---
 
 # Handle Comment
@@ -49,16 +50,14 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
-| orient | Read `comment` and the code it points to. On a retry, read the failed attempt and the current changes | Understanding |
+| orient | Read `comment` and the code it points to | Understanding |
 | classify | Decide the type: `change` (asks for a change), `question` (asks why or how), `disagreement` (the comment seems wrong or goes against the spec or plan), or `unclear` | Type |
 | ask | If the type is `unclear`, or a change would go against `context`, ask the person what to do. Wait | Decision |
 | fix | For `change`: make the smallest change that does what is asked, and add or update a test if one can catch it | Code changed |
-| verify | Run `commands` and compare each result with `baseline` | Check results |
-| commit | If the checks are no worse than the baseline, make one commit that follows `commitStyle` | `changes` |
+| verify | For `change` only: run `commands` and compare each result with `baseline`. Otherwise skip | Check results |
+| commit | For `change` only: if the checks are no worse than the baseline, make one commit that follows `commitStyle`. Otherwise skip | `changes` |
 | reply | For `question` and `disagreement`, and for a `change` that deserves an answer, write a short, polite draft reply. Give the reason and point to the spec or plan if needed | `reply` |
 | record | Write the type, outcome, commit and reply in the row of the comment | `outcome` |
 
@@ -66,12 +65,7 @@ Record the start and result of each step in the process handoff.
 
 - One comment, one outcome. Do not handle other comments.
 - Never change the spec or the plan because of a comment. If the comment is right and they are wrong, stop and ask.
-- A check worse than the baseline is a failed attempt. Do not commit. Set the status to `failed` and record what failed.
-- Never skip, delete or weaken a test to make a check pass.
 - A reply is only a draft. Never post or send it. The person posts it.
-- The commit message describes the change for a reader of the repository. Never put comment, work item or criteria IDs, a reviewer's name, or the name of this tool or the process in it.
-- Make a local commit only. Never push, amend, rebase or force anything.
-- If the person leaves, set the status to `waiting_for_input` and keep the question in the handoff.
 
 Example reply draft: "The sort is kept in the URL on purpose, so a shared link opens in the same order. I can move it to local state if you prefer."
 

@@ -137,7 +137,7 @@ Each piece of state has one owner and one place.
 | Run status, current phase and stage, task attempts, approvals, history | `workflow-execution.md` | Orchestrator only |
 | A task's progress, step results, findings, questions, decisions, errors, final result | The process handoff, `handoffs/<taskId>...attempt-<n>.md` | Executor, or its sub-agent |
 | The feature's documents | The feature folder, one file for each output | The process that produces it |
-| The code | `repos/<app-id>`, on the feature branch | `implement-work-item`, `fix-finding`, `run-manual-check`, `handle-comment` |
+| The code | `repos/<app-id>`, on the feature branch Processes with `changesCode: true`: `implement-work-item`, `fix-finding`, `run-manual-check`, `handle-comment` |
 
 The process handoff is the only handoff object. There are no task, stage, phase or workflow handoffs. The orchestrator reads and aggregates process handoffs to know progress at every higher level. A handoff is an append-only journal: finishing it adds a summary and result, and never replaces the history.
 

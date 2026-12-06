@@ -2,10 +2,11 @@
 id: "clarify-gaps"
 name: "Clarify Gaps"
 description: "Resolve missing or conflicting information by asking a person"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Clarify Gaps
@@ -44,8 +45,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | compare | Mark each checklist topic as answered, missing, conflicting or not applicable | Marked checklist |
@@ -56,9 +55,7 @@ Record the start and result of each step in the process handoff.
 ## Rules
 
 - Base a proposed answer on `knownInformation`. If it rests only on common practice, say so.
-- A proposal counts only after a person approves or changes it. No reply or a skip is not approval.
 - A question stops blocking only if a person agrees to defer it. Record who agreed.
-- If the person leaves, set the status to `waiting_for_input` and keep the pending questions and proposals in the handoff.
 
 Example: "How should ties be ordered? Proposed: newest first, because the sources use that order by default."
 

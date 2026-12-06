@@ -2,10 +2,11 @@
 id: "register-sources"
 name: "Register Sources"
 description: "List every source of information and check that the agent can open it"
-version: 1
+version: 2
 status: draft
 needsPerson: true
 delegate: false
+changesCode: false
 ---
 
 # Register Sources
@@ -43,8 +44,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | collect | Gather every source in `sourceHints`. Save context given in chat to `notesFile`, with who said it and the date, and list that file as a source | Raw list |
@@ -58,7 +57,6 @@ Record the start and result of each step in the process handoff.
 - Give each source one ID that never changes, such as `SRC-1`.
 - Do not guess the content of a source that cannot be opened.
 - A person decides that a source is `not needed`. Record who.
-- If the person leaves, set the status to `waiting_for_input` and keep the pending requests in the handoff.
 
 Example: a Figma link that needs a sign-in is `export needed`. Ask for exported images.
 

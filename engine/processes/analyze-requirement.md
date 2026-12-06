@@ -2,10 +2,11 @@
 id: "analyze-requirement"
 name: "Analyze Requirement"
 description: "Read written sources and record what they say, with where each fact came from"
-version: 2
+version: 3
 status: draft
 needsPerson: false
 delegate: true
+changesCode: false
 ---
 
 # Analyze Requirement
@@ -44,8 +45,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | read | Read each part in `documents`, and nothing else | Notes per source |
@@ -60,7 +59,6 @@ Record the start and result of each step in the process handoff.
 - One finding is one fact. Do not combine facts.
 - Record what the source says, not what it should say. Do not add facts from common practice.
 - If sources disagree, record both findings and mark the conflict. Do not choose.
-- Never ask a person. A later task asks questions. If you cannot go on, set the status to `waiting_for_input`, keep the question in the handoff and stop.
 
 Example: "Business rule: sorting covers all products (SRC-2, section 3)" and "Business rule: sorting covers the current page (SRC-3, ticket text). Conflicts with the finding above."
 
@@ -69,4 +67,4 @@ Example: "Business rule: sorting covers all products (SRC-2, section 3)" and "Bu
 - [ ] Every part in `documents` was read.
 - [ ] Every finding has a source and an area, if `areas` was given.
 - [ ] Every conflict is marked on both sides.
-- [ ] Nothing outside `documents` was read without approval.
+- [ ] Nothing outside `documents` was read.

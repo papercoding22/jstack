@@ -2,10 +2,11 @@
 id: "review-changes"
 name: "Review Changes"
 description: "Review the changes on a branch against the spec, the plan and the test plan, and record findings"
-version: 2
+version: 3
 status: draft
 needsPerson: false
 delegate: true
+changesCode: false
 ---
 
 # Review Changes
@@ -47,8 +48,6 @@ The task gives a value for each name.
 
 ## Steps
 
-Record the start and result of each step in the process handoff.
-
 | ID | Step | Result |
 |---|---|---|
 | read | Read the full diff from the base commit to the head of the branch, file by file | Understanding of the change |
@@ -65,7 +64,6 @@ Record the start and result of each step in the process handoff.
 - Do not record preferences about style that the repository does not enforce.
 - If there are no findings, say so in the document. Do not invent any.
 - If the spec and the code disagree on behavior, record it as a blocking finding. Do not decide which one is right.
-- Never ask a person. A later task asks questions. If you cannot go on, set the status to `waiting_for_input`, keep the question in the handoff and stop.
 
 Example finding: "F-2, blocking, `ProductListPage.tsx` line 88. The sort is dropped when the page changes. AC-9 says it must stay."
 
