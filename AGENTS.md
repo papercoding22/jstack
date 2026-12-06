@@ -8,6 +8,25 @@ The main instruction source for AI agents in this repository. Read it at the sta
 2. Read [README.md](README.md) to understand the project and folder structure.
 3. Inspect the files relevant to your task before proposing changes. If they disagree with the docs, say so.
 
+## Principles
+
+Apply these principles when you change the engine or write code. They come from [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills): the full text of each is its `principle-<name>` skill, such as `principle-laziness-protocol`. Read the full text before you apply a principle, when your tools can reach it.
+
+| Principle | Reach for it when |
+|---|---|
+| Laziness Protocol | sizing a change. Make the smallest change that solves the problem |
+| Subtract Before You Add | adding to a definition. First remove what is dead or repeated |
+| Encode Lessons in Structure | writing the same rule a second time. Turn it into a field, a flag, a template column or a check |
+| Model the Domain | a rule lives only in prose. Give it a table, a column or a status value |
+| Make Operations Idempotent | a step can be cut off or retried. The next run converges from what the files show |
+| Separate Before Serializing Shared State | two actors could write one file or branch. Give each its own |
+| Guard the Context Window | a task reads a lot. Delegate the reading and keep summaries in the main session |
+| Prove It Works | a change is about to be called done. Check the real file, run or diff |
+| Fix Root Causes | something went wrong. Fix it where it started |
+| Attack the Premise | two fixes failed the same way. Test the assumption they share |
+
+When you propose or summarize a change, name the principle behind each decision.
+
 ## Keeping docs current
 
 - Record project information and folder structure in README.md as they are decided.
