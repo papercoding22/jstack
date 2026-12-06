@@ -1,12 +1,11 @@
 # AGENTS.md
 
-The main instruction source for AI agents in this repository. Read it at the start of every session.
+The main instruction source for AI agents in this repository.
 
 ## Start of session
 
-1. Read this file.
-2. Read [README.md](README.md) to understand the project and folder structure.
-3. Inspect the files relevant to your task before proposing changes. If they disagree with the docs, say so.
+1. Read [README.md](README.md) to understand the project and folder structure.
+2. Inspect the files relevant to your task before proposing changes. If they disagree with the docs, say so.
 
 ## Principles
 
@@ -27,52 +26,25 @@ Apply these principles when you change the engine or write code. They come from 
 
 When you propose or summarize a change, name the principle behind each decision.
 
+## Acting and asking
+
+- When the person asks for a change, edit the files without asking again.
+- Ask first before you commit, push, delete a file, or change the engine's model (its roles, the handoff, or the rule of one process per task), unless the person asked for that exact action.
+- Leave `.claude/settings.json` out of commits unless the person asks for it.
+
+## Commits
+
+- One commit per independent change.
+- The subject says what changed, in the imperative, with no task, item or ticket IDs and no tool names. The body says why, then lists what changed.
+
 ## Keeping docs current
 
 - Record project information and folder structure in README.md as they are decided.
-- Record rules for agents in this file.
-
-## Output templates
-
-Every output document has a template. An output document is a file produced by following a process, stage, phase or workflow, such as `feature-spec.md`.
-
-- Templates live in `engine/templates/`, grouped in topic folders. A template has the same file name as the output it makes, such as `feature-spec.md`.
-- If an output's file name changes per use, its template is named for the kind of output. Examples: `process-handoff.md` for `handoffs/<taskId>.attempt-<n>.md`, with `.round-<r>` and `.<itemId>` added when a stage has rounds or a task is repeated, `process.md` for `processes/<process-id>.md`, and `clarification-report.md` for the report of `clarify-gaps`.
-- Before writing an output document, copy its template and fill it in.
-- If no template exists, propose one and get approval before writing the document.
-- Templates follow the document format below.
+- Record repo-wide rules for agents in this file. Record rules for running or changing the engine in [engine/AGENTS.md](engine/AGENTS.md).
 
 ## Document format
 
-Every document starts with this skeleton, in this order:
-
-```markdown
-# Title
-
-> Purpose: one sentence that says what this document is for.
->
-> Owner: <name> | Last reviewed: YYYY-MM-DD   <!-- only for docs that can go stale -->
-
-## Table of Contents
-
-- [TL;DR](#tldr)
-- [Background Context](#background-context)
-- [Section name](#section-name)
-
-## TL;DR
-
-The key point in 1-3 sentences.
-
-## Background Context
-
-Only what the reader needs to understand the rest.
-
-## Section name
-
-The body.
-```
-
-Files that are only for agents or only list things do not need the skeleton: `AGENTS.md`, `CLAUDE.md`, `README.md`, `engine/workflows/workflows.md` and every `SKILL.md`.
+Every new document starts from the skeleton in [engine/templates/document.md](engine/templates/document.md). These files do not need it, and no others: every `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md`, and `engine/workflows/workflows.md`.
 
 ## Skills
 
@@ -81,8 +53,7 @@ Files that are only for agents or only list things do not need the skeleton: `AG
 
 ## Writing style
 
-- Use simple, clear English: short sentences and plain words.
-- Be minimal. Lead with what truly matters. Do not over-explain or over-engineer.
-- Explain from first principles when a concept is new. Define a term before you use it.
-- Use a practical engineering example when it makes the idea clearer.
-- Add a visual only when it explains better than text.
+- Use short sentences and plain words.
+- Lead with what matters.
+- Define a term before you use it.
+- Add an example or a visual when it explains better than text.

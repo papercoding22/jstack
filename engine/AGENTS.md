@@ -16,6 +16,7 @@ The main instruction source for AI agents working in `engine/`.
 - Write only in the feature folder `project/<release>/<app>/<feature>/` and in `repos/<app-id>` on the feature branch. Never touch other features, other repos, or the branch the work started from.
 - Never push, force, amend or rebase. Never post a reply or a comment for a person. Write the text and let the person send it.
 - Never put a secret, token or password in a file. Do not paste one from a source.
+- If an output has no template in `engine/templates/`, propose one and get approval before you write the output.
 - Do not change an approved output. Only the orchestrator may, and only as [orchestrator.md](orchestrator.md) says.
 - When blocked, ask the person and wait. Do not guess a missing answer or skip a required step.
 
@@ -23,7 +24,7 @@ The main instruction source for AI agents working in `engine/`.
 
 When you add, change, move, rename or remove a file in `engine/`:
 
-- Copy the right template from `engine/templates/` for any new definition. Follow the document format in the root [AGENTS.md](../AGENTS.md).
+- Copy the right template from `engine/templates/` for any new definition. New templates and definitions start from the skeleton in [templates/document.md](templates/document.md).
 - Keep the pieces that describe the same thing in step: a stage's tables, its phase file, and `workflow.md`; a process and the stage values that use it; a template and the docs that describe it.
 - Update the folder tree and lists in [README.md](README.md).
 - Raise the `version` of a workflow or process when its behavior changes: tasks, order, inputs, outputs or rules. A wording fix keeps the version.

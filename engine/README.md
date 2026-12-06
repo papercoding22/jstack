@@ -65,6 +65,7 @@ engine/
 │   ├── set-focus.md                             # Agree which parts of the sources to read
 │   └── write-document.md                        # Write a document from a template using sourced information
 ├── templates/                                   # Blank files to copy when creating definitions, records and outputs
+│   ├── document.md                              # The skeleton every document starts with
 │   ├── workflow-outputs/                        # Documents a workflow produces about a feature
 │   │   ├── code-review.md                       # What the review of the whole branch found
 │   │   ├── codebase-findings.md                 # What the code shows about building the feature
