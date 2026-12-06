@@ -85,9 +85,23 @@ Show the design of each row as a thumbnail of its screenshot from `01-collect-in
 
 ## Data and API needs
 
-| ID | Need | Exists today | Source |
-|---|---|---|---|
-| API-1 | {{field or endpoint the feature depends on}} | {{yes, no or unknown}} | {{source}} |
+Contract says whether the request and response shape is settled. `agreed`: the backend gave it, in an API doc or an answer. `draft`: the agent proposed it and a person approved building on it before the backend confirms. `missing`: neither, which is a blocking question.
+
+| ID | Need | Exists in backend | Contract | Source |
+|---|---|---|---|---|
+| API-1 | {{field or endpoint the feature depends on}} | {{yes, no or unknown}} | {{agreed, draft or missing}} | {{source. For draft: "Draft approved by name, date"}} |
+
+### Draft contracts
+
+One block for each need with `Contract: draft`. Write "None." if there is none.
+
+**API-1** ({{question ID sent to Backend}})
+
+```text
+{{method and path, such as GET /products?sort=price&order=asc}}
+
+{{response example, with field types}}
+```
 
 ## Non-functional needs
 

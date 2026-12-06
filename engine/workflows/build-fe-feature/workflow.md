@@ -2,7 +2,7 @@
 id: "build-fe-feature"
 name: "Build FE Feature"
 description: "Workflow for building a front-end feature"
-version: 15
+version: 16
 status: draft
 ---
 
@@ -118,6 +118,8 @@ How to read it:
 - A rounded box is an output file. A diamond is a stop where you approve.
 - A thick outline is a task that may ask you something: `register-sources` and `find-repo` ask when a source or the repository is missing, `set-focus` asks you to confirm the focus, `run-manual-check` asks you what you saw, `collect-comments` asks for the review comments, and `clarify-gaps` and `clarify-spec-fit` ask questions with proposed answers.
 - If the code shows the spec cannot be built as written, phase 2 stops and asks you.
+- If the backend has not given an API contract, `clarify-gaps` proposes a draft and asks whether to wait for Backend or build on it. On a draft, the plan puts the API client and its mock data in one work item, and the pull request text says the API is not confirmed.
+- If the real contract arrives during the run, add it as a source in `feature-sources.md`. The orchestrator then changes the approved spec as [Approvals and waiting](../../orchestrator.md#approvals-and-waiting) says, and the plan and the client work item follow. After the pull request is merged, the switch to the real contract is a new run.
 - A process marked `delegate: true` is run by a sub-agent when the agent can start one: `analyze-requirement`, `analyze-design`, `analyze-code`, `review-changes` and `check-document`. The sub-agent works in its own context and leaves its result in the handoff. The checks and the review are done by an agent that did not write the work.
 - `implement-work-item` runs one work item at a time, in plan order. Each item is tested, checked against the starting state and committed locally. Nothing is pushed.
 - `fix-finding` and `run-manual-check` also run once for each item. With no blocking findings there are zero items, and the task is complete at once.

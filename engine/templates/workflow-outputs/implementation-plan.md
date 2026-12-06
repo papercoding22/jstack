@@ -55,9 +55,11 @@ How to fill this in:
 
 ## Data and API
 
+For a need with `Contract: draft` in the spec, the plan is `build on draft`. One work item adds the API client for it in one place, with mock data, before the work items that use it. Other work items call that client and never name the endpoint or the response shape.
+
 | Need | Today | Plan | Source |
 |---|---|---|---|
-| {{API-1}} | {{what exists}} | {{use as is, change or ask the backend}} | {{finding ID or answer}} |
+| {{API-1}} | {{what exists}} | {{use as is, change, build on draft (WI-ID) or ask the backend}} | {{finding ID or answer}} |
 
 ## Work items
 

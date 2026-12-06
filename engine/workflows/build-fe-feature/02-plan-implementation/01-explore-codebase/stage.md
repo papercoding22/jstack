@@ -96,6 +96,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 - If the repository is missing, ask you to clone it. Do not clone it.
 - `analyze-code` is run by a sub-agent when the agent can start one, so the code reading stays out of the main session. See [Delegating a process](../../../../orchestrator.md#delegating-a-process).
 - Code first: answer a deferred question from the code before asking. Ask only what the code cannot answer.
+- An API need with `Contract: draft` is settled for this run. Do not ask Backend about it again. Record how the repository calls similar endpoints and where its mock data lives, if it has any.
 - Give a proposed answer, with its code evidence, and a reason with each question. It counts only after a person approves or changes it. No reply or a skip is not approval.
 - If the code shows the spec cannot be built as written, record a spec conflict, mark it blocking, stop and ask. Do not plan around it.
 - If you agree to change the spec, follow the orchestrator rule for changing an approved output. See [orchestrator.md](../../../../orchestrator.md).

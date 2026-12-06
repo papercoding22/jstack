@@ -67,6 +67,7 @@ Answers given in chat are recorded in `feature-spec.md`, so a later session does
 - [ ] Each acceptance criterion can be checked as pass or fail.
 - [ ] No blocking question is open. A question is blocking if its answer could change scope, behavior or acceptance criteria, unless a person agrees to defer it.
 - [ ] Non-blocking questions are listed in `feature-spec.md`.
+- [ ] Every data and API need in `feature-spec.md` is `agreed` or `draft`, and every `draft` names who approved it.
 - [ ] A person has approved `feature-spec.md`.
 
 ## Stages

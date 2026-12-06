@@ -81,6 +81,7 @@ A process is reusable. The task gives it the context for this stage.
 - Use the test tools and folders the repository already has. If it has none, record that as a risk and ask before adding any.
 - Use an automated test where it is cheap and reliable. Use a manual check for what cannot be automated well, such as a screen reader.
 - Give each check an ID and the acceptance criteria it covers.
+- A check that depends on an API need with `Contract: draft` runs against the mock data. Say so in the check.
 - Do not change the spec or the plan. If a criterion cannot be checked as written, stop and ask.
 
 ## Exit criteria

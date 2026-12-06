@@ -86,7 +86,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 | Name | Value |
 |---|---|
 | `document` | `04-deliver/03-prepare-pull-request/pull-request.md` |
-| `criteria` | Every section is present; the counts match `code-review.md` and `manual-check-results.md`; no blocking finding is open; no final check is worse than the baseline unless a person agreed; deferred findings and checks appear under "Not done or not checked"; the title and description contain no work item, finding, check or criteria ID and no mention of jstack, the engine, a workflow or an AI tool; the push command is correct for the branch |
+| `criteria` | Every section is present; the counts match `code-review.md` and `manual-check-results.md`; no blocking finding is open; no final check is worse than the baseline unless a person agreed; deferred findings and checks appear under "Not done or not checked"; every API need with `Contract: draft` appears there too, saying the backend has not confirmed it and naming the checks that ran on mock data; the title and description contain no work item, finding, check or criteria ID and no mention of jstack, the engine, a workflow or an AI tool; the push command is correct for the branch |
 | `template` | [pull-request.md](../../../../templates/workflow-outputs/pull-request.md) |
 | `checkResult` | Recorded in the Result of the process handoff |
 
@@ -95,6 +95,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 - The agent never pushes and never opens the pull request. It writes the text and the push command. You do the rest.
 - If a final check is worse than the baseline, ask you before going on: fix it, or accept it with your name on it.
 - Say plainly what is not done or not checked. Do not hide a deferred item.
+- List every API need with `Contract: draft` under "Not done or not checked": the backend has not confirmed it, and the checks that use it ran on mock data.
 
 ## Human approval
 
@@ -111,3 +112,4 @@ Not used.
 - [ ] You approved `pull-request.md`.
 - [ ] The title and description are free of IDs and tool names.
 - [ ] Every deferred item is listed under "Not done or not checked".
+- [ ] Every API need with `Contract: draft` is listed under "Not done or not checked".

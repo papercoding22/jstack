@@ -71,7 +71,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `document` | `01-define-feature/03-write-spec/feature-spec.md` |
-| `criteria` | The exit criteria of the [phase](../phase.md), except approval: every section is present, each acceptance criterion can be checked as pass or fail, no blocking question is open and non-blocking questions are listed; every row in UI states and screens names at least one acceptance criterion; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
+| `criteria` | The exit criteria of the [phase](../phase.md), except approval: every section is present, each acceptance criterion can be checked as pass or fail, no blocking question is open and non-blocking questions are listed; every row in UI states and screens names at least one acceptance criterion; every row in Data and API needs has a Contract value, no row is `missing`, and every `draft` row names who approved it and has its block under Draft contracts; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
 | `template` | [feature-spec.md](../../../../templates/workflow-outputs/feature-spec.md) |
 | `checkResult` | Recorded in the Result of the process handoff |
 
@@ -88,3 +88,4 @@ A process is reusable. The task gives it the context for this stage.
 - [ ] `feature-spec.md` has every section of the template.
 - [ ] Each acceptance criterion can be checked as pass or fail.
 - [ ] Non-blocking questions are listed.
+- [ ] Every data and API need is `agreed` or `draft`, and every `draft` names who approved it.

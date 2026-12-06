@@ -85,7 +85,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `knownInformation` | `01-define-feature/01-collect-inputs/feature-sources.md` and the results of `analyze-requirement` and `analyze-design` |
-| `checklist` | Scope; users and permissions; behavior and default; control; missing, equal, very large or invalid data; pagination, search, filters and ordering; remembered state; loading, empty, error and success states; backend fields and endpoints; performance, accessibility, languages and analytics; for each screen and state, whether the spec and the design agree, written as one row of Screens and states; every finding about a user flow or business rule linked to a screen and state, or marked "no UI" |
+| `checklist` | Scope; users and permissions; behavior and default; control; missing, equal, very large or invalid data; pagination, search, filters and ordering; remembered state; loading, empty, error and success states; backend fields and endpoints, and whether the backend has given the contract (request and response shape) for each; performance, accessibility, languages and analytics; for each screen and state, whether the spec and the design agree, written as one row of Screens and states; every finding about a user flow or business rule linked to a screen and state, or marked "no UI" |
 | `answerers` | Product owner: scope, behavior and business rules. Designer: UI states, layout and text. Backend: fields and endpoints. You: technical questions and everything else |
 | `answers` | Recorded in the process handoff |
 | `messages` | `01-define-feature/02-analyze-and-clarify/questions-to-send.md`, using [the template](../../../../templates/workflow-outputs/questions-to-send.md) |
@@ -97,6 +97,7 @@ A process is reusable. The task gives it the context for this stage.
 - The analyze tasks read only what the focus lists. Anything else they would need is recorded as "not covered", with the reason. `clarify-gaps` treats each one as a gap and asks you. If you approve reading it, add it to `feature-sources.md` and run that analyze task again as a new attempt.
 - Give a proposed answer and its reason with each question. It counts only after a person approves or changes it. No reply or a skip is not approval.
 - If sources conflict, ask. Do not pick one silently.
+- If the backend has not given the contract for an API need, the question to Backend proposes a draft contract: the method and path, and a response example with field types, built from the requirement and the design. Then ask the person whether to wait for Backend or build on the draft. Building on the draft defers the question: record who agreed. The draft is a proposal the person approved, not a guess.
 - Without a Figma design, skip `analyze-design` and record why.
 
 ## Exit criteria

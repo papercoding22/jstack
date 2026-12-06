@@ -71,7 +71,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `document` | `02-plan-implementation/02-write-plan/implementation-plan.md` |
-| `criteria` | Every section is present; every acceptance criterion and business rule is satisfied by at least one work item; every work item names its files, a size and what it depends on; work items are in an order that respects their dependencies; no work item is sized L; every file path exists in the repository or is marked new; risks and open questions are listed; no blocking question is open; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
+| `criteria` | Every section is present; every acceptance criterion and business rule is satisfied by at least one work item; every work item names its files, a size and what it depends on; work items are in an order that respects their dependencies; no work item is sized L; every file path exists in the repository or is marked new; every API need with `Contract: draft` has its plan set to `build on draft` and its own client work item, ordered before the work items that depend on it, and no other work item names its endpoint or response shape; risks and open questions are listed; no blocking question is open; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
 | `template` | [implementation-plan.md](../../../../templates/workflow-outputs/implementation-plan.md) |
 | `checkResult` | Recorded in the Result of the process handoff |
 
@@ -81,6 +81,7 @@ A process is reusable. The task gives it the context for this stage.
 - Give every item a source: a spec ID, a finding ID or an answer.
 - Keep every section. If one does not apply, write why.
 - Make each work item one reviewable change.
+- For each API need with `Contract: draft`, plan one work item that adds its API client in one place, with mock data, before the work items that use it. Only that item knows the endpoint and the response shape. When the real contract comes, only that item changes.
 - Do not change the spec. If the plan needs a spec change, stop and ask, as in [Explore Codebase](../01-explore-codebase/stage.md).
 - Do not write code in the plan.
 

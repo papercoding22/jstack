@@ -81,4 +81,4 @@ Run after the last change, compared with the baseline.
 
 ### Not done or not checked
 
-{{What a reviewer should know, or "Nothing."}}
+{{What a reviewer should know, or "Nothing." Name every API the backend has not confirmed yet, and the checks that ran on mock data.}}

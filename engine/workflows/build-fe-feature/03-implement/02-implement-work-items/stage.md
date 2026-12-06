@@ -98,6 +98,7 @@ A process is reusable. The task gives it the context for this stage. For `implem
 - One commit for each work item. Never push, amend, rebase or force anything.
 - Do not change the spec or the plan. If an item cannot be done as planned, stop and ask. If you agree to a change, follow the orchestrator rule for changing an approved output. See [orchestrator.md](../../../../orchestrator.md).
 - A failed item gets a new attempt, up to 2 retries. After that, ask you.
+- For an API need with `Contract: draft`, only its client work item writes the endpoint and the response shape. Other items call the client and use its mock data.
 - Write only the automated tests in the test plan. Manual checks are listed in the summary and done later.
 
 ## Exit criteria
