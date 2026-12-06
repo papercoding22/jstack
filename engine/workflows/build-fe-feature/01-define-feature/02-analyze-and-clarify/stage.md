@@ -74,7 +74,7 @@ A process is reusable. The task gives it the context for this stage.
 
 | Name | Value |
 |---|---|
-| `designs` | The design passages marked `read` in the Focus table of `01-define-feature/01-collect-inputs/feature-sources.md` |
+| `designs` | The design passages marked `read` in the Focus table of `01-define-feature/01-collect-inputs/feature-sources.md`. Read each frame from its saved snapshot in `01-define-feature/01-collect-inputs/design-snapshots/`: the `.png` to see it, and the `.xml` for its components and layer names. For the design tokens a frame uses, call Figma `get_variable_defs`. Before any other Figma call, call `create_session` with the file key, as the Figma server instructions say |
 | `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
 | `states` | Default, loading, empty, error, success |
 | `screens` | Recorded in the Result of the process handoff |

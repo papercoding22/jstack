@@ -73,11 +73,11 @@ A process is reusable. The task gives it the context for this stage. The output 
 | Name | Value |
 |---|---|
 | `repo` | The result of `find-repo` |
-| `focus` | The `affectedScreens` of `feature-spec.md`, and every business rule (BR) and data and API need (API) in it |
+| `focus` | The `affectedScreens` of `feature-spec.md`, every business rule (BR) and data and API need (API) in it, and the Figma components in the `.xml` files of `01-define-feature/01-collect-inputs/design-snapshots/` |
 | `purpose` | Plan the implementation of the approved feature spec |
-| `lookFor` | Routes and screens, components, state handling, API client and endpoints, styling, existing tests, the commands that run lint, type check and tests (area `check command`), naming and file patterns, and the commit message convention |
+| `lookFor` | Routes and screens, components, state handling, API client and endpoints, styling, existing tests, the commands that run lint, type check and tests (area `check command`), naming and file patterns, the commit message convention, the repository component for each Figma component, and the repository's theme or design tokens compared with the Figma tokens. If the team uses Code Connect, start from Figma `get_code_connect_map`. Otherwise match the component names in the `.xml` files with the repository. Get the Figma tokens with `get_variable_defs`. Before any other Figma call, call `create_session` with the file key, as the Figma server instructions say |
 | `findings` | The Findings table of `codebase-findings.md` |
-| `reusable` | The Reusable code table of `codebase-findings.md` |
+| `reusable` | The Reusable code and Component map tables of `codebase-findings.md` |
 
 ### clarify-spec-fit
 

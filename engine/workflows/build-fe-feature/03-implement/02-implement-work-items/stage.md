@@ -66,7 +66,7 @@ A process is reusable. The task gives it the context for this stage. For `implem
 | Name | Value |
 |---|---|
 | `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
-| `workItem` | The row of `<item-id>` in the Work items table of `implementation-plan.md` |
+| `workItem` | The row of `<item-id>` in the Work items table of `implementation-plan.md`. For a change to the UI, also the Figma frames of the UI states that its acceptance criteria check, from the UI states and screens table of `feature-spec.md`. Read each frame with Figma `get_design_context`, after loading the Figma design-to-code skill. Use the components in the Component map of `codebase-findings.md`. Before any other Figma call, call `create_session` with the file key, as the Figma server instructions say |
 | `plan` | `02-plan-implementation/02-write-plan/implementation-plan.md` |
 | `tests` | The rows of the Automated tests table in `test-plan.md` whose Covers column lists an acceptance criterion in the Satisfies column of the work item |
 | `commands` | The Check commands table of `workspace-setup.md` |

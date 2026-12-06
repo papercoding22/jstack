@@ -24,6 +24,7 @@ How to fill this in:
 - [Repository](#repository)
 - [Findings](#findings)
 - [Reusable code](#reusable-code)
+- [Component map](#component-map)
 - [Spec fit](#spec-fit)
 - [Questions and answers](#questions-and-answers)
 - [Coverage](#coverage)
@@ -56,6 +57,14 @@ How to fill this in:
 | Code | Path | What it gives | Why reuse it |
 |---|---|---|---|
 | {{component, hook or helper}} | {{file path}} | {{what it does}} | {{why it fits}} |
+
+## Component map
+
+One row per Figma component in the frames read. "None" means the component must be built. Name matching can miss, so a person corrects this table.
+
+| Figma component | Repository component | How it was matched | Source |
+|---|---|---|---|
+| {{component name and frame}} | {{file path, or "none"}} | {{Code Connect, name match or person}} | {{finding ID}} |
 
 ## Spec fit
 

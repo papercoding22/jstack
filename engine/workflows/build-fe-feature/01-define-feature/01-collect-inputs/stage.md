@@ -71,7 +71,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `sources` | The result of `register-sources` |
+| `sources` | The result of `register-sources`. For a Figma source, outline it with `get_metadata`: without a node ID for the list of pages, then with each page's node ID for its frame and layer names. In Figma, a search hit is a frame or layer name that contains a term |
 | `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
 | `fingerprintMethod` | For a Figma frame: call `get_metadata` with the frame's node ID. Save the output as `01-define-feature/01-collect-inputs/design-snapshots/<node-id>.xml`, with `:` in the node ID written as `-`. The fingerprint is the first 12 characters of the file's SHA-256 hash. Also save a screenshot of the frame from `get_screenshot` as `<node-id>.png` in the same folder, so a person can check what the design showed without opening Figma |
 | `searchTerms` | Names for the feature, its screens or its fields that you gave in chat or `notes.md` |
@@ -83,6 +83,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 - Save an idea or context given in chat to `notes.md`, with who said it and the date. List it as a source.
 - Before the focus is confirmed, read only the structure of each source and the lines around each search hit: Figma page and frame names, document headings and ticket titles.
+- Before any other Figma call, call `create_session` with the file key, as the Figma server instructions say.
 - If a source cannot be opened, ask for an export (PDF or pasted text) in `assets/`. Wait if the source is needed.
 
 ## Exit criteria
