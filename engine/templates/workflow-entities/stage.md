@@ -50,9 +50,9 @@ rounds: false                       # true: the tasks can run again in a new rou
 
 Each task is carried out by exactly one process. A task can repeat once for each row of a table of items. See [Repeated tasks](../../docs/workflow-entities/task.md#repeated-tasks).
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| {{task-id}} | {{Task Name}} | {{one sentence}} | {{task-id or none}} | {{none, or the table of items and its file}} | {{process-id}} |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| {{task-id}} | {{Task Name}} | {{one sentence}} | {{task-id or none}} | {{none, or the table of items and its file}} | {{process-id}} | {{role-id or none}} |
 
 ## Process inputs and outputs
 

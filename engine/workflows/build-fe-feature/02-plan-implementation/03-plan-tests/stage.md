@@ -50,10 +50,10 @@ Every acceptance criterion has at least one check, and `test-plan.md` is ready f
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| write-test-plan | Write Test Plan | Fill in [the template](../../../../templates/workflow-outputs/test-plan.md) with a check for every acceptance criterion | none | none | [write-document](../../../../processes/write-document.md) |
-| check-test-plan | Check Test Plan | Check every criterion is covered and fix gaps | write-test-plan | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| write-test-plan | Write Test Plan | Fill in [the template](../../../../templates/workflow-outputs/test-plan.md) with a check for every acceptance criterion | none | none | [write-document](../../../../processes/write-document.md) | senior-qa |
+| check-test-plan | Check Test Plan | Check every criterion is covered and fix gaps | write-test-plan | none | [check-document](../../../../processes/check-document.md) | senior-qa |
 
 ## Process inputs and outputs
 

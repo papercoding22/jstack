@@ -53,12 +53,12 @@ Every review comment has an outcome, and the pull request is merged.
 
 Each task is carried out by exactly one process. The tasks run once in each round.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| collect-comments | Collect Comments | Ask you for the review comments and record one row for each | none | none | [collect-comments](../../../../processes/collect-comments.md) |
-| handle-comment | Handle Comment | Fix one comment with a commit, or draft a reply | collect-comments | Comments of the current round in `04-deliver/04-address-review-feedback/review-feedback.md` | [handle-comment](../../../../processes/handle-comment.md) |
-| run-round-checks | Run Round Checks | Run the repo checks after the fixes and compare them with the baseline | handle-comment | none | [run-checks](../../../../processes/run-checks.md) |
-| check-feedback | Check Feedback | Check the file is complete and fix gaps | run-round-checks | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| collect-comments | Collect Comments | Ask you for the review comments and record one row for each | none | none | [collect-comments](../../../../processes/collect-comments.md) | none |
+| handle-comment | Handle Comment | Fix one comment with a commit, or draft a reply | collect-comments | Comments of the current round in `04-deliver/04-address-review-feedback/review-feedback.md` | [handle-comment](../../../../processes/handle-comment.md) | senior-frontend |
+| run-round-checks | Run Round Checks | Run the repo checks after the fixes and compare them with the baseline | handle-comment | none | [run-checks](../../../../processes/run-checks.md) | none |
+| check-feedback | Check Feedback | Check the file is complete and fix gaps | run-round-checks | none | [check-document](../../../../processes/check-document.md) | none |
 
 ## Process inputs and outputs
 

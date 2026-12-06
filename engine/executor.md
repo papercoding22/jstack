@@ -52,7 +52,7 @@ For now one agent session plays both roles. It switches between them: the orches
 ## Run a process
 
 1. Open the handoff the orchestrator created. Check that `status` is `running` and `attempt` is the one to run. For a repeated task, work only on the item in `itemId`. In a stage with rounds, work only on the round in `round`, and keep what earlier rounds recorded.
-2. Read the process file. Check that its version matches `processVersion`.
+2. Read the process file. Check that its version matches `processVersion`. If the handoff names a `role`, read `roles/<role>.md` and follow its standards while you run the steps. A role adds to the process rules and never replaces them.
 3. Read the input values in the handoff. Missing a required input means stop: set `failed` and write the reason under Errors.
 4. For each step, in order:
    1. Set `currentStep` and the step's status to `running`. Add a Journal entry.

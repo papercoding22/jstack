@@ -49,10 +49,10 @@ The work is on its own branch, and you know whether the repo's checks pass befor
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| create-feature-branch | Create Feature Branch | Create the local branch for the feature | none | none | [create-branch](../../../../processes/create-branch.md) |
-| record-baseline | Record Baseline | Run the repo checks once and record the results | create-feature-branch | none | [run-checks](../../../../processes/run-checks.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| create-feature-branch | Create Feature Branch | Create the local branch for the feature | none | none | [create-branch](../../../../processes/create-branch.md) | none |
+| record-baseline | Record Baseline | Run the repo checks once and record the results | create-feature-branch | none | [run-checks](../../../../processes/run-checks.md) | none |
 
 ## Process inputs and outputs
 

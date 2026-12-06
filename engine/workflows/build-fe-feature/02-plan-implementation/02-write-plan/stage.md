@@ -49,10 +49,10 @@ The plan turns the spec and the code findings into work that can be coded and re
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| write-plan | Write Plan | Fill in [the template](../../../../templates/workflow-outputs/implementation-plan.md) from the spec and the findings | none | none | [write-document](../../../../processes/write-document.md) |
-| check-plan | Check Plan | Check the plan covers the spec and fix gaps | write-plan | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| write-plan | Write Plan | Fill in [the template](../../../../templates/workflow-outputs/implementation-plan.md) from the spec and the findings | none | none | [write-document](../../../../processes/write-document.md) | tech-lead |
+| check-plan | Check Plan | Check the plan covers the spec and fix gaps | write-plan | none | [check-document](../../../../processes/check-document.md) | none |
 
 ## Process inputs and outputs
 

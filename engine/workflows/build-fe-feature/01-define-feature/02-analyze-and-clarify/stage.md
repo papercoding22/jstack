@@ -51,11 +51,11 @@ The requirement and design are understood, and no blocking question is open.
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| analyze-requirement | Analyze Requirement | Read the focused documents and tickets | none | none | [analyze-requirement](../../../../processes/analyze-requirement.md) |
-| analyze-design | Analyze Design | Read the focused Figma frames: screens, states and components | none | none | [analyze-design](../../../../processes/analyze-design.md) |
-| clarify-gaps | Clarify Gaps | Ask about missing or conflicting information | analyze-requirement, analyze-design | none | [clarify-gaps](../../../../processes/clarify-gaps.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| analyze-requirement | Analyze Requirement | Read the focused documents and tickets | none | none | [analyze-requirement](../../../../processes/analyze-requirement.md) | none |
+| analyze-design | Analyze Design | Read the focused Figma frames: screens, states and components | none | none | [analyze-design](../../../../processes/analyze-design.md) | none |
+| clarify-gaps | Clarify Gaps | Ask about missing or conflicting information | analyze-requirement, analyze-design | none | [clarify-gaps](../../../../processes/clarify-gaps.md) | none |
 
 ## Process inputs and outputs
 

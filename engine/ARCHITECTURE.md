@@ -150,6 +150,7 @@ The process handoff is the only handoff object. There are no task, stage, phase 
 | Repeated tasks | One task runs once for each row of a table, such as a plan's work items. Items run one at a time, in table order | [task.md](docs/workflow-entities/task.md) |
 | Rounds | A stage can run its tasks again as a new round, such as for review comments. Earlier rounds are never changed | [stage.md](docs/workflow-entities/stage.md) |
 | Delegation | A process with `delegate: true` may run in a sub-agent that plays only the executor. The handoff stays the source of truth | [process.md](docs/workflow-entities/process.md) |
+| Roles | A task can name a role, such as `tech-lead`. The executor reads the role's standards with the process. A role can set the model for a sub-agent, or require one | [roles/](roles/), [task.md](docs/workflow-entities/task.md) |
 | Questions to people | A process that needs an answer sets its handoff to `waiting_for_input`. The run waits, and nothing depends on the chat staying open | [executor.md](executor.md) |
 | Templates | Every output document is made from a template with a fixed shape | [templates/](templates/) |
 

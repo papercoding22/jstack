@@ -53,11 +53,11 @@ You have a branch that you can push and pull request text that you can paste.
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| run-final-checks | Run Final Checks | Run the repo checks after the last change and compare them with the baseline | none | none | [run-checks](../../../../processes/run-checks.md) |
-| write-pull-request | Write Pull Request | Fill in [the template](../../../../templates/workflow-outputs/pull-request.md) with the results and the pull request text | run-final-checks | none | [write-document](../../../../processes/write-document.md) |
-| check-pull-request | Check Pull Request | Check the file is complete and the text is clean | write-pull-request | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| run-final-checks | Run Final Checks | Run the repo checks after the last change and compare them with the baseline | none | none | [run-checks](../../../../processes/run-checks.md) | none |
+| write-pull-request | Write Pull Request | Fill in [the template](../../../../templates/workflow-outputs/pull-request.md) with the results and the pull request text | run-final-checks | none | [write-document](../../../../processes/write-document.md) | none |
+| check-pull-request | Check Pull Request | Check the file is complete and the text is clean | write-pull-request | none | [check-document](../../../../processes/check-document.md) | none |
 
 ## Process inputs and outputs
 

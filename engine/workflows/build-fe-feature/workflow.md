@@ -2,7 +2,7 @@
 id: "build-fe-feature"
 name: "Build FE Feature"
 description: "Workflow for building a front-end feature"
-version: 13
+version: 14
 status: draft
 ---
 

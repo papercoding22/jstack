@@ -76,8 +76,8 @@ Repeat until the run ends:
 
 1. Read `workflow-execution.md` and the handoffs. If a handoff exists that the Tasks table does not list, add it. Do not create a second one.
 2. Pick a task in the current stage whose dependencies are complete or skipped and that has no running attempt. If the task's process file does not exist, stop and tell the person. Do not improvise the process. If the stage has rounds, show the round next to the stage name, such as `▶ 04-address-review-feedback   round 2`. For a [repeated task](docs/workflow-entities/task.md#repeated-tasks), read its list of items when the first item is about to start and record the item IDs in History. Then pick the first item in table order whose dependencies are complete and that has no running attempt. If the list has no rows, record that in History and mark the task complete with zero items. The task is complete when every item is complete.
-3. Create its handoff from [the template](templates/workflow-entities/process-handoff.md) and list it in `workflow-execution.md`.
-4. Act as the executor and run the task's process, or [delegate it](#delegating-a-process). The stage gives the process its inputs and outputs.
+3. Create its handoff from [the template](templates/workflow-entities/process-handoff.md) and list it in `workflow-execution.md`. Copy the task's Role into `role` in the handoff header, or leave it empty for `none`.
+4. Act as the executor and run the task's process, or [delegate it](#delegating-a-process). If the task's role has `isolate: true`, always delegate it. The stage gives the process its inputs and outputs.
 5. When the handoff is finished, check its acceptance criteria.
 6. If they pass, the task is complete. If not, see [Failure and retry](#failure-and-retry).
 7. When all tasks pass the stage's exit criteria, the stage is complete. Move to the next stage.
@@ -94,7 +94,7 @@ A process with `delegate: true` may be run by a sub-agent, so that a large read 
 
 1. Create the handoff as usual, with the input values in it. Add to Decisions: "Delegated to a sub-agent".
 2. Record which files are already changed: run `git status --porcelain` in the feature folder, and in the repository if the task uses one.
-3. Start a sub-agent. Give it the paths of [executor.md](executor.md), the process file and the handoff, and name the tools the task needs, such as an MCP server. Tell it to follow "When you are a sub-agent".
+3. Start a sub-agent. Give it the paths of [executor.md](executor.md), the process file and the handoff, and name the tools the task needs, such as an MCP server. If the handoff names a role, start the sub-agent with the role's `model` and `effort`. Tell it to follow "When you are a sub-agent".
 4. Wait until it has ended. It replies with the handoff path and its status only. Never start a second sub-agent for a task while one is still running.
 5. Check what it wrote. Run `git status --porcelain` again. A newly changed file that is not the handoff or an output the task names is an error. Record it in History and treat the attempt as failed.
 6. Check the handoff yourself: its status, its Steps table and the Validation in its Result. Look at a few of its findings. Never rely on the reply alone. Do not read every finding: the tasks that use them read them in their own step.

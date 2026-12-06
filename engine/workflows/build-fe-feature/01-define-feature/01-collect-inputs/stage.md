@@ -49,10 +49,10 @@ Every source is reachable, and you and the agent agree which parts matter for th
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| register-sources | Register Sources | List every source and check the agent can open it | none | none | [register-sources](../../../../processes/register-sources.md) |
-| set-focus | Set Focus | Search the sources for the feature's terms, propose the passages to read, then apply your corrections | register-sources | none | [set-focus](../../../../processes/set-focus.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| register-sources | Register Sources | List every source and check the agent can open it | none | none | [register-sources](../../../../processes/register-sources.md) | none |
+| set-focus | Set Focus | Search the sources for the feature's terms, propose the passages to read, then apply your corrections | register-sources | none | [set-focus](../../../../processes/set-focus.md) | none |
 
 ## Process inputs and outputs
 

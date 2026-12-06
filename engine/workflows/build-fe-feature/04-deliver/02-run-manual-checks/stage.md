@@ -51,11 +51,11 @@ Every manual check of the test plan has a result that you gave, and any defect i
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| run-manual-check | Run Manual Check | Guide you through one manual check, record the result and fix a defect | none | Manual checks in `02-plan-implementation/03-plan-tests/test-plan.md` | [run-manual-check](../../../../processes/run-manual-check.md) |
-| write-results | Write Results | Fill in [the template](../../../../templates/workflow-outputs/manual-check-results.md) from the handoffs | run-manual-check | none | [write-document](../../../../processes/write-document.md) |
-| check-results | Check Results | Check the results are complete and fix gaps | write-results | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| run-manual-check | Run Manual Check | Guide you through one manual check, record the result and fix a defect | none | Manual checks in `02-plan-implementation/03-plan-tests/test-plan.md` | [run-manual-check](../../../../processes/run-manual-check.md) | senior-qa |
+| write-results | Write Results | Fill in [the template](../../../../templates/workflow-outputs/manual-check-results.md) from the handoffs | run-manual-check | none | [write-document](../../../../processes/write-document.md) | senior-qa |
+| check-results | Check Results | Check the results are complete and fix gaps | write-results | none | [check-document](../../../../processes/check-document.md) | senior-qa |
 
 ## Process inputs and outputs
 

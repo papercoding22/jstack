@@ -51,11 +51,11 @@ Every work item is coded, tested, checked and committed, and you have a summary 
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| implement-work-item | Implement Work Item | Code one work item, test it, check it against the baseline and commit it | none | Work items in `02-plan-implementation/02-write-plan/implementation-plan.md` | [implement-work-item](../../../../processes/implement-work-item.md) |
-| write-summary | Write Summary | Fill in [the template](../../../../templates/workflow-outputs/implementation-summary.md) from the handoffs and the commits | implement-work-item | none | [write-document](../../../../processes/write-document.md) |
-| check-summary | Check Summary | Check the summary is complete and fix gaps | write-summary | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| implement-work-item | Implement Work Item | Code one work item, test it, check it against the baseline and commit it | none | Work items in `02-plan-implementation/02-write-plan/implementation-plan.md` | [implement-work-item](../../../../processes/implement-work-item.md) | senior-frontend |
+| write-summary | Write Summary | Fill in [the template](../../../../templates/workflow-outputs/implementation-summary.md) from the handoffs and the commits | implement-work-item | none | [write-document](../../../../processes/write-document.md) | none |
+| check-summary | Check Summary | Check the summary is complete and fix gaps | write-summary | none | [check-document](../../../../processes/check-document.md) | none |
 
 ## Process inputs and outputs
 

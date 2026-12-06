@@ -50,11 +50,11 @@ You know what the code offers, and every part of the spec can be built as writte
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| find-repo | Find Repo | Check the app's repository is available and record its branch and commit | none | none | [find-repo](../../../../processes/find-repo.md) |
-| analyze-code | Analyze Code | Read the code for the affected screens: components, state, API client and patterns | find-repo | none | [analyze-code](../../../../processes/analyze-code.md) |
-| clarify-spec-fit | Clarify Spec Fit | Answer the deferred questions from the code, then ask about what the code cannot answer | analyze-code | none | [clarify-gaps](../../../../processes/clarify-gaps.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| find-repo | Find Repo | Check the app's repository is available and record its branch and commit | none | none | [find-repo](../../../../processes/find-repo.md) | none |
+| analyze-code | Analyze Code | Read the code for the affected screens: components, state, API client and patterns | find-repo | none | [analyze-code](../../../../processes/analyze-code.md) | none |
+| clarify-spec-fit | Clarify Spec Fit | Answer the deferred questions from the code, then ask about what the code cannot answer | analyze-code | none | [clarify-gaps](../../../../processes/clarify-gaps.md) | tech-lead |
 
 ## Process inputs and outputs
 

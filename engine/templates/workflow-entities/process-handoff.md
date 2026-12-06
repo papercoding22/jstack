@@ -8,6 +8,7 @@ round: ""                           # Only in a stage with rounds: the round, st
 itemId: ""                          # Only for a repeated task: the item, such as WI-1
 processId: "{{process-id}}"
 processVersion: 1
+role: ""                            # The role from the task row in the stage, or empty for none
 attempt: 1                          # A retry gets a new file with the next number
 status: running                     # running | waiting_for_input | completed | failed | cancelled
 currentStep: "{{step-id}}"

@@ -34,9 +34,10 @@ Example: the stage `02-analyze-and-clarify` has three tasks: `analyze-requiremen
 | Depends on | Which tasks in the stage must finish first? |
 | Repeat for | Does it run once, or once for each item of a list? |
 | Process | Which process carries it out? |
+| Role | Which role, if any, the executor takes on while running it? |
 | Process inputs and outputs | What value does it give to each input and output of the process? |
 
-The first five are columns of the stage's Processes table. The values are in the stage's "Process inputs and outputs" section, one sub-section per task.
+The first six are columns of the stage's Processes table. The values are in the stage's "Process inputs and outputs" section, one sub-section per task.
 
 ## Entity properties
 
@@ -53,12 +54,13 @@ Think of `task` as a database table. Each row of a stage's Processes table is on
 | `dependsOn` | list of task IDs | yes | Foreign key to `task.id` | Tasks in the same stage that must be done first; `none` if there are none |
 | `repeatFor` | string | yes | | `none` to run the task once. Otherwise a table of items and the file it is in, and the task runs once for each row. See [Repeated tasks](#repeated-tasks) |
 | `processId` | string | yes | Foreign key to `process.id` | The one process that carries it out |
+| `roleId` | string | yes | Foreign key to a file in `roles/` | The role the executor takes on, or `none`. See [roles](../../roles/) |
 
 Example row, from `02-analyze-and-clarify`:
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| clarify-gaps | Clarify Gaps | Ask about missing or conflicting information | analyze-requirement, analyze-design | none | clarify-gaps |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| clarify-gaps | Clarify Gaps | Ask about missing or conflicting information | analyze-requirement, analyze-design | none | clarify-gaps | none |
 
 Relationships: each task belongs to one stage and uses one process. One process can be used by many tasks. A task is run many times only if it is retried.
 
@@ -68,9 +70,9 @@ Some work is done once for each item of a list that is only known later. For exa
 
 Example, from the Implement phase:
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| implement-work-item | Implement Work Item | Code one work item and check it | none | Work items in `02-plan-implementation/02-write-plan/implementation-plan.md` | implement-work-item |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| implement-work-item | Implement Work Item | Code one work item and check it | none | Work items in `02-plan-implementation/02-write-plan/implementation-plan.md` | implement-work-item | senior-frontend |
 
 How it works:
 

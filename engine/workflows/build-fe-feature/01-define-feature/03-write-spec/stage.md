@@ -49,10 +49,10 @@ The spec is the agreement a person approves at the end of the [Define Feature ph
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| write-spec | Write Spec | Fill in [the template](../../../../templates/workflow-outputs/feature-spec.md) | none | none | [write-document](../../../../processes/write-document.md) |
-| check-spec | Check Spec | Check the spec against the phase exit criteria and fix gaps | write-spec | none | [check-document](../../../../processes/check-document.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| write-spec | Write Spec | Fill in [the template](../../../../templates/workflow-outputs/feature-spec.md) | none | none | [write-document](../../../../processes/write-document.md) | none |
+| check-spec | Check Spec | Check the spec against the phase exit criteria and fix gaps | write-spec | none | [check-document](../../../../processes/check-document.md) | none |
 
 ## Process inputs and outputs
 

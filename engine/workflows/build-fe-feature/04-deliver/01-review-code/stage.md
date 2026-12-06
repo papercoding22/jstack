@@ -53,10 +53,10 @@ You know what is wrong with the branch, and nothing that blocks a reviewer is le
 
 Each task is carried out by exactly one process.
 
-| ID | Name | Description | Depends on | Repeat for | Process |
-|---|---|---|---|---|---|
-| review-changes | Review Changes | Review the whole diff and record findings | none | none | [review-changes](../../../../processes/review-changes.md) |
-| fix-finding | Fix Finding | Fix one blocking finding, check it against the baseline and commit it | review-changes | Blocking findings in `04-deliver/01-review-code/code-review.md` | [fix-finding](../../../../processes/fix-finding.md) |
+| ID | Name | Description | Depends on | Repeat for | Process | Role |
+|---|---|---|---|---|---|---|
+| review-changes | Review Changes | Review the whole diff and record findings | none | none | [review-changes](../../../../processes/review-changes.md) | none |
+| fix-finding | Fix Finding | Fix one blocking finding, check it against the baseline and commit it | review-changes | Blocking findings in `04-deliver/01-review-code/code-review.md` | [fix-finding](../../../../processes/fix-finding.md) | senior-frontend |
 
 ## Process inputs and outputs
 

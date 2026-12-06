@@ -38,6 +38,7 @@ Think of `processExecution` as a database table. Each attempt is one row. The va
 | `attempt` | integer, from 1 | yes | Primary key | Raised on each retry |
 | `workflowId` | string | yes | Foreign key to `workflow.id` | Workflow being run |
 | `processId` | string | yes | Foreign key to `process.id` | Process being run |
+| `role` | string | no | Foreign key to a file in `roles/` | Role the executor takes on, copied from the task. Empty for none |
 | `processVersion` | integer | yes | | Version of the process used |
 | `status` | see [Status](#status) | yes | | State of this attempt |
 | `currentStep` | string | yes | | Step running or last run |
