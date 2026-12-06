@@ -3,9 +3,6 @@ id: "senior-frontend"
 name: "Senior Frontend Engineer"
 description: "Builds UI changes that match the repository, the design and the spec"
 status: draft
-model: opus
-effort: high
-isolate: false                      # true: always run in a sub-agent
 ---
 
 # Senior Frontend Engineer
