@@ -77,9 +77,11 @@ Source: {{source}}
 
 ## UI states and screens
 
-| Screen | State | What the user sees | Source | AC |
-|---|---|---|---|---|
-| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{description}} | {{source, or "Proposed" if no design}} | {{acceptance criterion IDs that check it}} |
+Show the design of each row as a thumbnail of its screenshot from `01-collect-inputs/design-snapshots/`, so the reviewer sees it without opening Figma.
+
+| Screen | State | What the user sees | Design | Source | AC |
+|---|---|---|---|---|---|
+| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{description}} | {{thumbnail `<img src="../01-collect-inputs/design-snapshots/<node-id>.png" width="240">`, or "No design"}} | {{source, or "Proposed" if no design}} | {{acceptance criterion IDs that check it}} |
 
 ## Data and API needs
 

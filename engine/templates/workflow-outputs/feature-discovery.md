@@ -43,11 +43,11 @@ How to fill this in:
 
 ## Screens and states
 
-One row per screen and state: what the spec says next to what the design shows. Every row that is not `agree` has a gap in Conflicts and gaps.
+One row per screen and state: what the spec says next to what the design shows. Every row that is not `agree` has a gap in Conflicts and gaps. Show each frame as a thumbnail of its screenshot from `design-snapshots/`, so a reader sees the design without opening Figma.
 
 | Screen | State | Spec says | Design shows | Components | Match | Gap |
 |---|---|---|---|---|---|---|
-| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{finding IDs and a short summary, or "not covered"}} | {{SRC-ID and frame, a link to its screenshot in `design-snapshots/`, and a short summary, or "not shown"}} | {{components}} | {{agree, conflict, spec only, design only or missing in both}} | {{G-ID, or "-" for agree}} |
+| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{finding IDs and a short summary, or "not covered"}} | {{thumbnail `<img src="../01-collect-inputs/design-snapshots/<node-id>.png" width="240">`, then the SRC-ID and frame and a short summary, or "not shown"}} | {{components}} | {{agree, conflict, spec only, design only or missing in both}} | {{G-ID, or "-" for agree}} |
 
 ## Conflicts and gaps
 
