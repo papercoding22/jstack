@@ -75,6 +75,7 @@ engine/
 │   │   ├── implementation-summary.md            # What was built and how it was checked
 │   │   ├── manual-check-results.md              # The result of each manual check
 │   │   ├── pull-request.md                      # Review and check results, and the pull request text
+│   │   ├── questions-to-send.md                 # Open questions grouped by who answers them, ready to send
 │   │   ├── review-feedback.md                   # The review comments and what was done about each
 │   │   ├── test-plan.md                         # How each acceptance criterion will be checked
 │   │   └── workspace-setup.md                   # The branch and the starting state of the checks

@@ -54,6 +54,6 @@ The default report of the clarify-gaps process. It names no feature or workflow.
 
 ## Questions and answers
 
-| ID | Question | Blocking | Proposed answer and reason | Answer | Answered by and date |
-|---|---|---|---|---|---|
-| Q-1 | {{question}} | {{yes or no}} | {{proposal and why; say if it rests only on common practice}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} |
+| ID | Question | Owner | Blocking | Proposed answer and reason | Answer | Answered by and date | Evidence |
+|---|---|---|---|---|---|---|---|
+| Q-1 | {{question}} | {{who answers it}} | {{yes or no}} | {{proposal and why; say if it rests only on common practice}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} | {{link, or "notes.md", or "in chat"}} |

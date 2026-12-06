@@ -49,6 +49,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Input | Extra context (optional) | Your explanations in `notes.md` or in chat |
 | Output | `01-define-feature/01-collect-inputs/feature-sources.md` | The agreed focus, written from [the template](../../../templates/workflow-outputs/feature-sources.md) |
 | Output | `01-define-feature/02-analyze-and-clarify/feature-discovery.md` | Findings, screens, gaps and answers, written from [the template](../../../templates/workflow-outputs/feature-discovery.md) |
+| Output | `01-define-feature/02-analyze-and-clarify/questions-to-send.md` | Open questions grouped by who answers them, written from [the template](../../../templates/workflow-outputs/questions-to-send.md) |
 | Output | `01-define-feature/03-write-spec/feature-spec.md` | Written from [the template](../../../templates/workflow-outputs/feature-spec.md) |
 
 Answers given in chat are recorded in `feature-spec.md`, so a later session does not depend on the chat.

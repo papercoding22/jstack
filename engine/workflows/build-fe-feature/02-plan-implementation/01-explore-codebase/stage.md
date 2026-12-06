@@ -44,6 +44,7 @@ You know what the code offers, and every part of the spec can be built as writte
 | Input | `01-define-feature/03-write-spec/feature-spec.md` | The approved spec |
 | Input | `repos/<app-id>` | The app's repository, cloned by you |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/codebase-findings.md) |
+| Output | `02-plan-implementation/01-explore-codebase/questions-to-send.md` | The open questions, grouped by who answers them, ready for you to send |
 
 ## Processes
 
@@ -84,7 +85,9 @@ A process is reusable. The task gives it the context for this stage. The output 
 |---|---|
 | `knownInformation` | `feature-spec.md`, and the results of `find-repo` and `analyze-code` |
 | `checklist` | Each question the spec left open or deferred, such as API-1; for each business rule and acceptance criterion, can it be built as written with this code; data and API needs; the test tools and folders the repo has |
+| `answerers` | Product owner: scope, behavior and business rules. Designer: UI states, layout and text. Backend: fields and endpoints. You: technical questions and everything else |
 | `answers` | Recorded in the process handoff |
+| `messages` | `02-plan-implementation/01-explore-codebase/questions-to-send.md`, using [the template](../../../../templates/workflow-outputs/questions-to-send.md) |
 | `report` | `02-plan-implementation/01-explore-codebase/codebase-findings.md`, using [the template](../../../../templates/workflow-outputs/codebase-findings.md) |
 
 ## Rules

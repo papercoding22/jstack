@@ -44,6 +44,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Input | `01-define-feature/03-write-spec/feature-spec.md` (required) | The approved spec from phase 1 |
 | Input | `repos/<app-id>` (required) | The app's repository, cloned by you. `<app-id>` is the app folder name, such as `admin` |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | What the code shows, written from [the template](../../../templates/workflow-outputs/codebase-findings.md) |
+| Output | `02-plan-implementation/01-explore-codebase/questions-to-send.md` | Open questions grouped by who answers them, written from [the template](../../../templates/workflow-outputs/questions-to-send.md) |
 | Output | `02-plan-implementation/02-write-plan/implementation-plan.md` | The approach and the ordered work items, written from [the template](../../../templates/workflow-outputs/implementation-plan.md) |
 | Output | `02-plan-implementation/03-plan-tests/test-plan.md` | How each acceptance criterion will be checked, written from [the template](../../../templates/workflow-outputs/test-plan.md) |
 

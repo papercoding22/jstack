@@ -45,6 +45,7 @@ The requirement and design are understood, and no blocking question is open.
 | Output | `01-define-feature/02-analyze-and-clarify/feature-discovery.md` | In the stage folder of the feature, combined from the handoffs using [the template](../../../../templates/workflow-outputs/feature-discovery.md) |
 | Output | Findings | Recorded in the process handoffs, each with its source |
 | Output | Questions and answers | Recorded in the process handoffs |
+| Output | `01-define-feature/02-analyze-and-clarify/questions-to-send.md` | The open questions, grouped by who answers them, ready for you to send |
 
 ## Processes
 
@@ -85,7 +86,9 @@ A process is reusable. The task gives it the context for this stage.
 |---|---|
 | `knownInformation` | `01-define-feature/01-collect-inputs/feature-sources.md` and the results of `analyze-requirement` and `analyze-design` |
 | `checklist` | Scope; users and permissions; behavior and default; control; missing, equal, very large or invalid data; pagination, search, filters and ordering; remembered state; loading, empty, error and success states; backend fields and endpoints; performance, accessibility, languages and analytics; for each screen and state, whether the spec and the design agree, written as one row of Screens and states; every finding about a user flow or business rule linked to a screen and state, or marked "no UI" |
+| `answerers` | Product owner: scope, behavior and business rules. Designer: UI states, layout and text. Backend: fields and endpoints. You: technical questions and everything else |
 | `answers` | Recorded in the process handoff |
+| `messages` | `01-define-feature/02-analyze-and-clarify/questions-to-send.md`, using [the template](../../../../templates/workflow-outputs/questions-to-send.md) |
 | `report` | `01-define-feature/02-analyze-and-clarify/feature-discovery.md`, using [the template](../../../../templates/workflow-outputs/feature-discovery.md) |
 
 ## Rules

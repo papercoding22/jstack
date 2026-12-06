@@ -59,9 +59,9 @@ One row per screen and state: what the spec says next to what the design shows. 
 
 Blocking means the answer could change scope, behavior or acceptance criteria. If a person agrees to defer a question, mark it non-blocking and record who agreed.
 
-| ID | Question | Blocking | Proposed answer and reason | Answer | Answered by and date | From |
-|---|---|---|---|---|---|---|
-| Q-1 | {{question}} | {{yes or no}} | {{proposal and why}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} | {{taskId/Q-ID}} |
+| ID | Question | Owner | Blocking | Proposed answer and reason | Answer | Answered by and date | Evidence | From |
+|---|---|---|---|---|---|---|---|---|
+| Q-1 | {{question}} | {{who answers it}} | {{yes or no}} | {{proposal and why}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} | {{link, or "notes.md", or "in chat"}} | {{taskId/Q-ID}} |
 
 ## Coverage
 

@@ -69,9 +69,9 @@ Can each part of the spec be built as written with this code? Use "yes", "no" or
 
 Blocking means the answer could change scope, behavior or acceptance criteria. A spec conflict is always blocking. If a person agrees to defer a question, mark it non-blocking and record who agreed.
 
-| ID | Question | Blocking | Proposed answer and reason | Answer | Answered by and date | From |
-|---|---|---|---|---|---|---|
-| Q-1 | {{question, such as a question deferred in the spec}} | {{yes or no}} | {{proposal and why, with the code evidence}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} | {{taskId/Q-ID}} |
+| ID | Question | Owner | Blocking | Proposed answer and reason | Answer | Answered by and date | Evidence | From |
+|---|---|---|---|---|---|---|---|---|
+| Q-1 | {{question, such as a question deferred in the spec}} | {{who answers it}} | {{yes or no}} | {{proposal and why, with the code evidence}} | {{answer or "open"}} | {{name, YYYY-MM-DD}} | {{link, or "notes.md", or "in chat"}} | {{taskId/Q-ID}} |
 
 ## Coverage
 

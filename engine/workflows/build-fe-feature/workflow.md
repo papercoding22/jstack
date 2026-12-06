@@ -2,7 +2,7 @@
 id: "build-fe-feature"
 name: "Build FE Feature"
 description: "Workflow for building a front-end feature"
-version: 11
+version: 12
 status: draft
 ---
 
@@ -145,6 +145,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Input | Review comments (from phase 4) | Pasted by you in chat or a file under `assets/`, after you open the pull request |
 | Input | App repository (required from phase 2) | The app's repository, cloned by you in `repos/<app-id>`. Phase 3 changes it on its own branch |
 | Output | `01-define-feature/03-write-spec/feature-spec.md` | The approved feature spec |
+| Output | `01-define-feature/02-analyze-and-clarify/questions-to-send.md`, `02-plan-implementation/01-explore-codebase/questions-to-send.md` | Open questions grouped by who answers them, for you to send |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | What the code shows about building the feature |
 | Output | `02-plan-implementation/02-write-plan/implementation-plan.md` | The approach and the ordered work items |
 | Output | `02-plan-implementation/03-plan-tests/test-plan.md` | How each acceptance criterion will be checked |

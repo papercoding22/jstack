@@ -112,6 +112,6 @@ Source: {{source}}
 
 Blocking means the answer could change scope, behavior or acceptance criteria. If a person agrees to defer a question, mark it non-blocking and record who agreed. A spec with an open blocking question cannot be approved.
 
-| ID | Question | Blocking | Who answers | Answer |
-|---|---|---|---|---|
-| Q-1 | {{question}} | {{yes or no}} | {{name}} | {{answer or "open"}} |
+| ID | Question | Blocking | Who answers | Answer | Evidence |
+|---|---|---|---|---|---|
+| Q-1 | {{question}} | {{yes or no}} | {{name}} | {{answer or "open"}} | {{link, "notes.md" or "in chat", or "-" if open}} |
