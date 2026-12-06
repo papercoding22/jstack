@@ -30,9 +30,9 @@ confirmedAt: ""                     # YYYY-MM-DD
 
 ## Sources
 
-| ID | Type | Title | Link or path | Access |
-|---|---|---|---|---|
-| SRC-1 | {{Figma, Jira, Confluence, API doc, note or file}} | {{title}} | {{link or path in assets/}} | {{readable, export needed or not needed}} |
+| ID | Type | Title | Address | Version | Read at | Access |
+|---|---|---|---|---|---|---|
+| SRC-1 | {{Figma, Jira, Confluence, API doc, note or file}} | {{title}} | {{a stable ID with a link, such as a page ID or file key, or a path in assets/}} | {{version, "per passage" or "none"}} | {{YYYY-MM-DD}} | {{readable, export needed or not needed}} |
 
 ## Search terms
 
@@ -46,9 +46,9 @@ The words this feature is described with. A term found in no passage may point t
 
 One row per passage. Read only the rows marked `read`.
 
-| Source | Location | Quote | Decision | Why |
-|---|---|---|---|---|
-| SRC-1 | {{heading path or anchor, ticket number, or frame or node ID, with a link}} | {{one or two sentences that show why it matters, or "no hit"}} | {{read or skip}} | {{why it matters, or does not matter, to this feature}} |
+| Source | Location | Quote | Decision | Fingerprint | Why |
+|---|---|---|---|---|---|
+| SRC-1 | {{heading path or anchor, ticket number, or frame or node ID, with a link}} | {{one or two sentences that show why it matters, or "no hit"}} | {{read or skip}} | {{for a read passage of a "per passage" source, its fingerprint; otherwise "-"}} | {{why it matters, or does not matter, to this feature}} |
 
 ## Added after confirmation
 

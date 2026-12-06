@@ -65,7 +65,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `documents` | The written-source passages marked `read` in the Focus table of `01-define-feature/01-collect-inputs/feature-sources.md`: notes, tickets, documents and API docs |
-| `purpose` | Build the feature described in the short idea |
+| `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
 | `areas` | Goal, scope, user flow, business rule, data and API, non-functional |
 | `findings` | Recorded in the process handoff |
 
@@ -74,7 +74,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `designs` | The design passages marked `read` in the Focus table of `01-define-feature/01-collect-inputs/feature-sources.md` |
-| `purpose` | Build the feature described in the short idea |
+| `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
 | `states` | Default, loading, empty, error, success |
 | `screens` | Recorded in the Result of the process handoff |
 | `findings` | Recorded in the process handoff |

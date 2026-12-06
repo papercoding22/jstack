@@ -40,7 +40,7 @@ A workflow has one or more phases. See [phase.md](phase.md).
 
 Each workflow lives in `workflows/<workflow-id>/workflow.md`. Copy [the template](../../templates/workflow-entities/workflow.md) to create one. All workflows are listed in [workflows.md](../../workflows/workflows.md).
 
-Example: [build-fe-feature](../../workflows/build-fe-feature/workflow.md) takes a short idea or ticket and ends with a pull request.
+Example: [build-fe-feature](../../workflows/build-fe-feature/workflow.md) takes a feature described in a spec, a design or a short idea, and ends with a pull request.
 
 ## Entity properties
 

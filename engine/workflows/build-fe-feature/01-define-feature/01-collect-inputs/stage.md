@@ -41,8 +41,8 @@ Every source is reachable, and you and the agent agree which parts matter for th
 
 | Type | Item | Description |
 |---|---|---|
-| Input | Short idea or ticket | In chat, `notes.md` or `assets/` |
-| Input | Figma, Confluence, Jira and API doc links (optional) | Given in chat or `notes.md` |
+| Input | Confluence spec and Figma design links | Given in chat or `notes.md` |
+| Input | Short idea, ticket, Jira and API doc links (optional) | In chat, `notes.md` or `assets/` |
 | Output | `01-define-feature/01-collect-inputs/feature-sources.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/feature-sources.md) |
 
 ## Processes
@@ -62,8 +62,9 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `sourceHints` | The short idea or ticket, and the Figma, Confluence, Jira and API doc links, given in chat or `notes.md`, plus files in `assets/` |
+| `sourceHints` | The Confluence and Figma links, and the short idea, ticket, Jira and API doc links, given in chat or `notes.md`, plus files in `assets/` |
 | `notesFile` | `notes.md` in the feature folder |
+| `versionMethod` | Confluence: the page version number. Figma: `per passage`, because the file has no version the agent can read. A file in this repository, such as `notes.md` or a file in `assets/`: the latest git commit of the file, or `uncommitted` |
 | `sources` | The Sources table of `feature-sources.md` |
 
 ### set-focus
@@ -71,7 +72,8 @@ A process is reusable. The task gives it the context for this stage. The output 
 | Name | Value |
 |---|---|
 | `sources` | The result of `register-sources` |
-| `purpose` | Build the feature described in the short idea |
+| `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
+| `fingerprintMethod` | For a Figma frame: call `get_metadata` with the frame's node ID. Save the output as `01-define-feature/01-collect-inputs/fingerprints/<node-id>.xml`, with `:` in the node ID written as `-`. The fingerprint is the first 12 characters of the file's SHA-256 hash |
 | `searchTerms` | Names for the feature, its screens or its fields that you gave in chat or `notes.md` |
 | `terms` | The Search terms table of `feature-sources.md` |
 | `focus` | The Focus table of `feature-sources.md`, then its TL;DR and Background Context |

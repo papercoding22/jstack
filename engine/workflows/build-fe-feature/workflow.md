@@ -2,7 +2,7 @@
 id: "build-fe-feature"
 name: "Build FE Feature"
 description: "Workflow for building a front-end feature"
-version: 8
+version: 9
 status: draft
 ---
 
@@ -26,7 +26,7 @@ status: draft
 
 ## TL;DR
 
-The workflow takes a short idea or ticket for a front-end feature and ends when its pull request is merged. Four phases are defined: Define Feature, Plan Implementation, Implement, and Review and Deliver. You push the branch and open the pull request from text the agent writes. The run stays open and handles review comments, in rounds, until you say the pull request is merged.
+The workflow takes a front-end feature, described in a Confluence spec, a Figma design or a short idea, and ends when its pull request is merged. Four phases are defined: Define Feature, Plan Implementation, Implement, and Review and Deliver. You push the branch and open the pull request from text the agent writes. The run stays open and handles review comments, in rounds, until you say the pull request is merged.
 
 ## Background Context
 
@@ -40,7 +40,7 @@ A front-end feature is built as agreed in its approved spec and is ready for rev
 
 ```mermaid
 flowchart TD
-  IN(["Input: short idea or ticket, Figma, API docs, notes, app repo in repos/app-id"])
+  IN(["Input: Confluence spec, Figma, short idea or ticket, API docs, notes, app repo in repos/app-id"])
 
   subgraph P1["Phase 1: Define Feature"]
     subgraph S11["01 Collect Inputs"]
@@ -137,8 +137,9 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 
 | Type | Item | Description |
 |---|---|---|
-| Input | Short idea or ticket (required) | A written description: in chat, `notes.md` or a file in `assets/` |
-| Input | Figma design (optional) | A link or exported images in `assets/` |
+| Input | Confluence spec (expected) | Links to the spec pages. Usually the main source, and it may cover many features |
+| Input | Figma design (expected for UI changes) | A link to the file, or exported images in `assets/` |
+| Input | Short idea or ticket (optional) | Names the feature and gives hints on where to look: in chat, `notes.md` or a file in `assets/` |
 | Input | API docs (optional) | Links or files in `assets/` |
 | Input | Extra context (optional) | Your explanations in `notes.md` or in chat |
 | Input | Review comments (from phase 4) | Pasted by you in chat or a file under `assets/`, after you open the pull request |

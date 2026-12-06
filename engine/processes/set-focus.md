@@ -2,7 +2,7 @@
 id: "set-focus"
 name: "Set Focus"
 description: "Agree with a person which parts of the sources to read and which to skip"
-version: 2
+version: 3
 status: draft
 needsPerson: true
 delegate: false
@@ -43,8 +43,9 @@ The task gives a value for each name.
 | Input | sources | yes | The list of sources, each readable or not needed |
 | Input | purpose | yes | What the work is for, in one or two sentences |
 | Input | searchTerms | no | Terms the person already knows the work is called by |
+| Input | fingerprintMethod | no | How to fingerprint a passage of a source whose version is `per passage` |
 | Output | terms | yes | One row per search term: the term, where it came from, and the number of passages it was found in |
-| Output | focus | yes | One row per passage: source, location, short quote, read or skip, and why |
+| Output | focus | yes | One row per passage: source, location, short quote, read or skip, fingerprint, and why |
 | Output | confirmation | yes | Who confirmed the focus and when |
 
 ## Steps
@@ -56,7 +57,7 @@ The task gives a value for each name.
 | search | Search each source for each term. For each hit, record its location and a short quote. When a source uses another name for the same thing, add it as a term and search again | Hits per source, final `terms` |
 | propose | Group the hits into passages. Propose each passage to read or skip, with a reason tied to `purpose`. Also propose a part with no hit that the work still needs, such as shared rules or a glossary, and mark it "no hit" | Proposed `focus` |
 | confirm | Ask the person to approve or correct it. Name the terms that were found nowhere. Apply the corrections and ask again if they change a lot | Confirmed `focus` |
-| record | Record `terms`, the focus, and who confirmed it and when | `terms`, `focus` and `confirmation` |
+| record | For each passage marked read in a source whose version is `per passage`, record its fingerprint as `fingerprintMethod` says. Record `terms`, the focus, and who confirmed it and when | `terms`, `focus` and `confirmation` |
 
 ## Rules
 
@@ -74,6 +75,7 @@ Example: for a feature about sorting a product list by price, the terms are "sor
 
 - [ ] Every term was searched for in every readable source, or the handoff says why not.
 - [ ] Every passage to read has a location that can be opened directly.
+- [ ] Every passage to read in a `per passage` source has a fingerprint, if `fingerprintMethod` was given.
 - [ ] Every row has a reason.
 - [ ] Every term with no hit is recorded and was shown to the person.
 - [ ] A person confirmed the focus, and `confirmation` names them.

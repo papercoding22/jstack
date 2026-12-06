@@ -71,7 +71,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `document` | `02-plan-implementation/02-write-plan/implementation-plan.md` |
-| `criteria` | Every section is present; every acceptance criterion and business rule is satisfied by at least one work item; every work item names its files, a size and what it depends on; work items are in an order that respects their dependencies; no work item is sized L; every file path exists in the repository or is marked new; risks and open questions are listed; no blocking question is open |
+| `criteria` | Every section is present; every acceptance criterion and business rule is satisfied by at least one work item; every work item names its files, a size and what it depends on; work items are in an order that respects their dependencies; no work item is sized L; every file path exists in the repository or is marked new; risks and open questions are listed; no blocking question is open; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
 | `template` | [implementation-plan.md](../../../../templates/workflow-outputs/implementation-plan.md) |
 | `checkResult` | Recorded in the Result of the process handoff |
 

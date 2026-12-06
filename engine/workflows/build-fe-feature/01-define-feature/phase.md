@@ -41,9 +41,10 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 
 | Type | Item | Description |
 |---|---|---|
-| Input | Short idea or ticket (required) | A written description: in chat, `notes.md` or a file in `assets/` |
-| Input | Figma design (optional) | A link or exported images in `assets/` |
-| Input | Confluence or Jira links (optional) | Links, or exports in `assets/` if the agent cannot open them |
+| Input | Confluence spec (expected) | Links to the spec pages. Usually the main source, and it may cover many features |
+| Input | Figma design (expected for UI changes) | A link to the file, or exported images in `assets/` |
+| Input | Short idea or ticket (optional) | Names the feature and gives hints on where to look: in chat, `notes.md` or a file in `assets/` |
+| Input | Jira links (optional) | Links, or exports in `assets/` if the agent cannot open them |
 | Input | API docs (optional) | Links or files in `assets/` |
 | Input | Extra context (optional) | Your explanations in `notes.md` or in chat |
 | Output | `01-define-feature/01-collect-inputs/feature-sources.md` | The agreed focus, written from [the template](../../../templates/workflow-outputs/feature-sources.md) |
@@ -57,7 +58,7 @@ Answers given in chat are recorded in `feature-spec.md`, so a later session does
 **Entry (the phase can start when):**
 
 - [ ] The feature folder exists.
-- [ ] A short idea or ticket is available.
+- [ ] At least one written source is available: a spec page, a ticket or a short idea.
 
 **Exit (the phase is done when):**
 
@@ -73,7 +74,7 @@ Stages run in order.
 
 | Sequence | ID | Name | Description | Input | Output | Stage file |
 |---|---|---|---|---|---|---|
-| 1 | 01-collect-inputs | Collect Inputs | Gather the sources and agree what to read | Short idea or ticket; source links (optional) | `feature-sources.md` | [stage.md](01-collect-inputs/stage.md) |
+| 1 | 01-collect-inputs | Collect Inputs | Gather the sources and agree what to read | Confluence spec, Figma design, short idea or ticket | `feature-sources.md` | [stage.md](01-collect-inputs/stage.md) |
 | 2 | 02-analyze-and-clarify | Analyze and Clarify | Read the focused sources and resolve gaps | `feature-sources.md` | `feature-discovery.md` | [stage.md](02-analyze-and-clarify/stage.md) |
 | 3 | 03-write-spec | Write Spec | Write the feature spec and check it | `feature-sources.md`, `feature-discovery.md` | `feature-spec.md` | [stage.md](03-write-spec/stage.md) |
 

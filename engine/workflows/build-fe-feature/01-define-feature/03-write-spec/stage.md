@@ -71,7 +71,7 @@ A process is reusable. The task gives it the context for this stage.
 | Name | Value |
 |---|---|
 | `document` | `01-define-feature/03-write-spec/feature-spec.md` |
-| `criteria` | The exit criteria of the [phase](../phase.md), except approval: every section is present, each acceptance criterion can be checked as pass or fail, no blocking question is open and non-blocking questions are listed |
+| `criteria` | The exit criteria of the [phase](../phase.md), except approval: every section is present, each acceptance criterion can be checked as pass or fail, no blocking question is open and non-blocking questions are listed; every source in `01-define-feature/01-collect-inputs/feature-sources.md` still has its recorded version, and every passage with a fingerprint still has the same fingerprint, worked out the same way. For a changed source, name each passage marked `read` whose quote no longer appears, or whose fingerprint differs |
 | `template` | [feature-spec.md](../../../../templates/workflow-outputs/feature-spec.md) |
 | `checkResult` | Recorded in the Result of the process handoff |
 
