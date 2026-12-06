@@ -41,7 +41,7 @@ How to fill this in:
 
 | Item | Value |
 |---|---|
-| Repo | {{repos/app-id}} |
+| Repo | {{repo path}} |
 | Branch | {{feature/feature-id}} |
 | Base branch | {{branch}} |
 | Commits | {{number}} |

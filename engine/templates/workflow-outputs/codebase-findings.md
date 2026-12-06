@@ -41,7 +41,7 @@ How to fill this in:
 
 | Item | Value |
 |---|---|
-| Path | {{repos/app-id}} |
+| Path | {{repo path}} |
 | Branch | {{branch}} |
 | Commit | {{short hash}} |
 | Working tree | {{clean or has uncommitted changes}} |

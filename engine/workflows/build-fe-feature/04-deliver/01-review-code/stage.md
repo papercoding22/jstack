@@ -47,7 +47,7 @@ You know what is wrong with the branch, and nothing that blocks a reviewer is le
 | Input | `03-implement/02-implement-work-items/implementation-summary.md` | What was built |
 | Input | `03-implement/01-prepare-workspace/workspace-setup.md` | The branch, check commands and baseline |
 | Output | `04-deliver/01-review-code/code-review.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/code-review.md) |
-| Output | One commit for each blocking finding | On the feature branch in `repos/<app-id>` |
+| Output | One commit for each blocking finding | On the feature branch in `<repo>` |
 
 ## Processes
 
@@ -66,7 +66,7 @@ A process is reusable. The task gives it the context for this stage. For `fix-fi
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md`, from the base commit in `workspace-setup.md` to the head |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md`, from the base commit in `workspace-setup.md` to the head |
 | `spec` | `01-define-feature/03-write-spec/feature-spec.md` |
 | `plan` | `02-plan-implementation/02-write-plan/implementation-plan.md` |
 | `testPlan` | `02-plan-implementation/03-plan-tests/test-plan.md` |
@@ -78,7 +78,7 @@ A process is reusable. The task gives it the context for this stage. For `fix-fi
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `finding` | The row of `<item-id>` in the Findings table of `code-review.md` |
 | `commands` | The Check commands table of `workspace-setup.md` |
 | `baseline` | The Baseline table of `workspace-setup.md` |

@@ -36,8 +36,8 @@ flowchart TB
   S["Sources<br/>ticket, Figma, API docs, notes"]
   A["Agent session<br/>orchestrator and executor roles<br/>sub-agents for some processes"]
   D["Definitions: engine/<br/>workflows, phases, stages, processes, templates"]
-  R["Run records: project/.../workflow/<br/>workflow-execution.md and handoffs"]
-  O["Outputs<br/>feature documents and commits in repos/app-id"]
+  R["Run records: feature-folder/workflow/<br/>workflow-execution.md and handoffs"]
+  O["Outputs<br/>feature documents and commits in the repo"]
 
   P <-->|"questions and approvals"| A
   S -->|"read"| A
@@ -51,8 +51,8 @@ flowchart TB
 |---|---|---|---|
 | Definitions | What should happen: the steps, the order, the documents to produce | `engine/` | No |
 | Agent session | The roles that carry out the definitions: one orchestrator, one executor, and optional sub-agents | A Claude Code or Codex session | Yes, but nothing important is kept only here |
-| Run records | What did happen: status, task attempts, approvals, history and each task's handoff | `project/<release>/<app>/<feature>/workflow/<workflow-id>/<run-id>/` | Yes |
-| Outputs | The results: feature documents and the code | The feature folder and `repos/<app-id>` | Yes |
+| Run records | What did happen: status, task attempts, approvals, history and each task's handoff | `<feature-folder>/workflow/<workflow-id>/<run-id>/` | Yes |
+| Outputs | The results: feature documents and the code | The feature folder and `<repo>` | Yes |
 
 Five rules shape everything else:
 
@@ -97,12 +97,12 @@ flowchart LR
 
   SUB["Sub-agent<br/>executor only"]
 
-  subgraph RUN["Run records: project/.../workflow/id/run-id/"]
+  subgraph RUN["Run records: feature-folder/workflow/id/run-id/"]
     WE["workflow-execution.md"]
     HO["handoffs/*.md"]
   end
 
-  OUT["Outputs in the feature folder<br/>and commits in repos/app-id"]
+  OUT["Outputs in the feature folder<br/>and commits in the repo"]
 
   W --> OR
   PR --> EX
@@ -137,7 +137,7 @@ Each piece of state has one owner and one place.
 | Run status, current phase and stage, task attempts, approvals, history | `workflow-execution.md` | Orchestrator only |
 | A task's progress, step results, findings, questions, decisions, errors, final result | The process handoff, `handoffs/<taskId>...attempt-<n>.md` | Executor, or its sub-agent |
 | The feature's documents | The feature folder, one file for each output | The process that produces it |
-| The code | `repos/<app-id>`, on the feature branch Processes with `changesCode: true`: `implement-work-item`, `fix-finding`, `run-manual-check`, `handle-comment` |
+| The code | `<repo>`, on the feature branch Processes with `changesCode: true`: `implement-work-item`, `fix-finding`, `run-manual-check`, `handle-comment` |
 
 The process handoff is the only handoff object. There are no task, stage, phase or workflow handoffs. The orchestrator reads and aggregates process handoffs to know progress at every higher level. A handoff is an append-only journal: finishing it adds a summary and result, and never replaces the history.
 

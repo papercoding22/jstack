@@ -42,7 +42,7 @@ The work is on its own branch, and you know whether the repo's checks pass befor
 | Type | Item | Description |
 |---|---|---|
 | Input | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | The repo state and the check commands |
-| Input | `repos/<app-id>` | The app's repository, cloned by you |
+| Input | `<repo>` | The app's repository, cloned by you |
 | Output | `03-implement/01-prepare-workspace/workspace-setup.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/workspace-setup.md) |
 
 ## Processes
@@ -62,7 +62,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `repo` | The Repository table of `codebase-findings.md`: `repos/<app-id>`, its branch and commit |
+| `repo` | The Repository table of `codebase-findings.md`: `<repo>`, its branch and commit |
 | `branchName` | `feature/<feature-id>` |
 | `baseBranch` | The branch in the Repository table of `codebase-findings.md` |
 | `branch` | The Branch table of `workspace-setup.md` |
@@ -71,13 +71,13 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the new branch |
+| `repo` | `<repo>`, on the new branch |
 | `commands` | The findings with area `check command` in `codebase-findings.md`, copied into the Check commands table of `workspace-setup.md` |
 | `results` | The Baseline table of `workspace-setup.md` |
 
 ## Rules
 
-- Work only in `repos/<app-id>`. Create a local branch and nothing else in git. Never push.
+- Work only in `<repo>`. Create a local branch and nothing else in git. Never push.
 - If `codebase-findings.md` records no check command, ask which commands to run. Record the answer in `workspace-setup.md` as "Answer: name, date".
 - If a baseline check fails, ask whether to continue or stop. Record who decided.
 - If the branch already exists, for example on a resumed run, reuse it only if a person agrees.

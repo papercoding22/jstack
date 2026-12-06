@@ -30,9 +30,9 @@ Think of `workflowExecution` as a database table. Each run is one row. The value
 
 | Property | Type | Required | Key | Meaning |
 |---|---|---|---|---|
-| `releaseId` | string | yes | Primary key, foreign key to `feature` | Release of the feature |
-| `appId` | string | yes | Primary key, foreign key to `feature` | App of the feature |
-| `featureId` | string | yes | Primary key, foreign key to `feature` | Feature being worked on |
+| `featureId` | string | yes | Primary key | Feature being worked on: the name of the feature folder |
+| `featureFolder` | path | yes | | The [feature folder](#feature-folder-and-repository) |
+| `repo` | path | when a stage needs it | | The [repository](#feature-folder-and-repository) |
 | `workflowId` | string | yes | Primary key, foreign key to `workflow.id` | Workflow being run |
 | `id` | string | yes | Primary key | Run number, such as `run-001` |
 | `workflowVersion` | integer | yes | | Version of the definition used |
@@ -43,7 +43,7 @@ Think of `workflowExecution` as a database table. Each run is one row. The value
 | `updatedAt` | date and time | yes | | Last change |
 | `finishedAt` | date and time | when finished | | Empty until the run ends |
 
-Relationships: one [feature](../project-entities/feature.md) has many executions. One execution has many process handoffs.
+Relationships: one feature folder has many executions. One execution has many process handoffs.
 
 ## Status
 
@@ -65,10 +65,21 @@ running → failed → running (only if a person asks to retry)
 any unfinished status → cancelled
 ```
 
+## Feature folder and repository
+
+The engine works in two places. Whoever starts a run gives their paths, and the engine knows nothing else about where it is used.
+
+| Name in the definitions | What it is | What the engine may do there |
+|---|---|---|
+| `<feature-folder>` | The folder of one feature | Read and write anything. Outputs and run records go here |
+| `<repo>` | The code repository of the app | Read it. From phase 3, create the feature branch and commit to it |
+
+The orchestrator writes both paths into the run header, `featureFolder` and `repo`. Every `<feature-folder>` and `<repo>` in a definition means these values. On resume, read them from the header.
+
 ## Where an execution lives
 
 ```text
-project/<release>/<app>/<feature>/workflow/<workflow-id>/<run-id>/
+<feature-folder>/workflow/<workflow-id>/<run-id>/
 ├── workflow-execution.md  # Made from the workflow execution template
 └── handoffs/              # One file per task attempt (per item for a repeated task), from the process handoff template
 ```
@@ -79,13 +90,13 @@ One agent session plays two roles. As the **orchestrator**, it decides what runs
 
 ### Start
 
-You start a run with a plain request, for example: "Run `build-fe-feature` on `v1.0.0-example/admin/add-price-sort-product-list`."
+You start a run with the workflow ID, the feature folder and, from phase 2, the repository. For example: "Run `build-fe-feature` on the feature folder `features/price-sort`, with the repository at `code/admin`."
 
-1. Check the workflow, release, app and feature exist.
+1. Check that the workflow and the feature folder exist.
 2. Check the feature has no unfinished run of this workflow. If it has, ask whether to resume it.
 3. Check for existing outputs, such as an approved `feature-spec.md`. Ask whether to reuse or redo each one. A reused output marks the stage that produces it as skipped.
 4. Create the run folder.
-5. Write `workflow-execution.md` from [the template](../../templates/workflow-entities/workflow-execution.md), with status `running` and the first phase and stage.
+5. Write `workflow-execution.md` from [the template](../../templates/workflow-entities/workflow-execution.md), with status `running`, the feature folder and repository paths, and the first phase and stage.
 
 ### Manage
 

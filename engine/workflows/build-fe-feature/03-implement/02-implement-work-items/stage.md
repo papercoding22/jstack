@@ -45,7 +45,7 @@ Every work item is coded, tested, checked and committed, and you have a summary 
 | Input | `02-plan-implementation/03-plan-tests/test-plan.md` | The approved test plan |
 | Input | `03-implement/01-prepare-workspace/workspace-setup.md` | The branch, the check commands and the baseline |
 | Output | `03-implement/02-implement-work-items/implementation-summary.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/implementation-summary.md) |
-| Output | One commit for each work item | On the feature branch in `repos/<app-id>` |
+| Output | One commit for each work item | On the feature branch in `<repo>` |
 
 ## Processes
 
@@ -65,7 +65,7 @@ A process is reusable. The task gives it the context for this stage. For `implem
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `workItem` | The row of `<item-id>` in the Work items table of `implementation-plan.md`. For a change to the UI, also the Figma frames of the UI states that its acceptance criteria check, from the UI states and screens table of `feature-spec.md`. Read each frame with Figma `get_design_context`, after loading the Figma design-to-code skill. Use the components in the Component map of `codebase-findings.md`. Before any other Figma call, call `create_session` with the file key, as the Figma server instructions say |
 | `plan` | `02-plan-implementation/02-write-plan/implementation-plan.md` |
 | `tests` | The rows of the Automated tests table in `test-plan.md` whose Covers column lists an acceptance criterion in the Satisfies column of the work item |

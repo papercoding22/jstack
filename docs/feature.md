@@ -1,6 +1,6 @@
 # Feature
 
-> Purpose: explain what a feature is.
+> Purpose: explain what a feature is in this repository, and where its folder lives.
 >
 > Owner: Trung | Last reviewed: 2026-12-06
 
@@ -100,10 +100,10 @@ The agent creates the Markdown files as work progresses. Name the folder after t
 
 ## Feature spec
 
-The feature spec is the agreed description of the feature: its behavior, rules, screens and acceptance criteria. A person approves it before planning starts. Use [the template](../../templates/workflow-outputs/feature-spec.md).
+The feature spec is the agreed description of the feature: its behavior, rules, screens and acceptance criteria. A person approves it before planning starts. Use [the template](../engine/templates/workflow-outputs/feature-spec.md).
 
 ## Feature and workflow
 
-A feature is **what** you build. A [workflow](../workflow-entities/workflow.md) is **how** you build it.
+A feature is **what** you build. A [workflow](../engine/docs/workflow-entities/workflow.md) is **how** you build it.
 
-For a front-end feature, use [build-fe-feature](../../workflows/build-fe-feature/workflow.md). Its first [phase](../workflow-entities/phase.md) produces the feature spec.
+For a front-end feature, use [build-fe-feature](../engine/workflows/build-fe-feature/workflow.md). Its first [phase](../engine/docs/workflow-entities/phase.md) produces the feature spec.

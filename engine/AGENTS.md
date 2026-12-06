@@ -4,16 +4,15 @@ The main instruction source for AI agents working in `engine/`.
 
 ## Start of session
 
-1. Follow the root [AGENTS.md](../AGENTS.md).
-2. Read this file.
-3. Read [README.md](README.md) to understand the engine folder structure, and [ARCHITECTURE.md](ARCHITECTURE.md) to understand how the engine works.
-4. When asked to run or resume a workflow, follow [orchestrator.md](orchestrator.md).
-5. When running a process for a task, follow [executor.md](executor.md).
+1. Read this file.
+2. Read [README.md](README.md) to understand the engine folder structure, and [ARCHITECTURE.md](ARCHITECTURE.md) to understand how the engine works.
+3. When asked to run or resume a workflow, follow [orchestrator.md](orchestrator.md).
+4. When running a process for a task, follow [executor.md](executor.md).
 
 ## Running a workflow
 
 - Follow the definitions as they are. Do not edit anything in `engine/` during a run. If you find a gap or an error, record it in the run's History, finish the work you can, and list the fix in your last message.
-- Write only in the feature folder `project/<release>/<app>/<feature>/` and in `repos/<app-id>` on the feature branch. Never touch other features, other repos, or the branch the work started from.
+- Write only in `<feature-folder>` and in `<repo>` on the feature branch. Never touch other features, other repos, or the branch the work started from.
 - Never push, force, amend or rebase. Never post a reply or a comment for a person. Write the text and let the person send it.
 - Never put a secret, token or password in a file. Do not paste one from a source.
 - If an output has no template in `engine/templates/`, propose one and get approval before you write the output.
@@ -25,6 +24,7 @@ The main instruction source for AI agents working in `engine/`.
 When you add, change, move, rename or remove a file in `engine/`:
 
 - Copy the right template from `engine/templates/` for any new definition. New templates and definitions start from the skeleton in [templates/document.md](templates/document.md).
+- Keep the engine free of where it is used. Name only `<feature-folder>` and `<repo>`, never a path or folder outside `engine/`.
 - Keep the pieces that describe the same thing in step: a stage's tables, its phase file, and `workflow.md`; a process and the stage values that use it; a template and the docs that describe it.
 - Update the folder tree and lists in [README.md](README.md).
 - Raise the `version` of a workflow or process when its behavior changes: tasks, order, inputs, outputs or rules. A wording fix keeps the version.

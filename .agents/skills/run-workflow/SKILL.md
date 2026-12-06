@@ -17,7 +17,7 @@ If the workflow ID is missing, list the workflows in `engine/workflows/workflows
 
 Paths are relative to the repository root.
 
-1. Read `engine/AGENTS.md` and follow it, with the root `AGENTS.md`, for the whole run.
+1. Read `engine/AGENTS.md` and follow it for the whole run.
 2. Check that `engine/workflows/<workflow-id>/workflow.md` exists. If it does not, list the workflows in `engine/workflows/workflows.md` and stop.
 3. Check that `project/<release>/<app>/<feature>/` exists. If it does not, show the path and ask whether to create it. Create only the folders.
-4. Follow `engine/orchestrator.md` from "Start a run". It decides whether to start a new run or resume an unfinished one, and it shows progress.
+4. Follow `engine/orchestrator.md` from "Start a run", with `project/<release>/<app>/<feature>/` as the feature folder and `repos/<app>` as the repository, as "Running the engine" in the root `AGENTS.md` maps them. It decides whether to start a new run or resume an unfinished one, and it shows progress.

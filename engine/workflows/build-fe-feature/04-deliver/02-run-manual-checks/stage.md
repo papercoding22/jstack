@@ -43,9 +43,9 @@ Every manual check of the test plan has a result that you gave, and any defect i
 |---|---|---|
 | Input | `02-plan-implementation/03-plan-tests/test-plan.md` | The manual checks and the test data and setup |
 | Input | `03-implement/01-prepare-workspace/workspace-setup.md` | The branch, check commands and baseline |
-| Input | `repos/<app-id>` | The repository, on the feature branch |
+| Input | `<repo>` | The repository, on the feature branch |
 | Output | `04-deliver/02-run-manual-checks/manual-check-results.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/manual-check-results.md) |
-| Output | One commit for each fix | On the feature branch in `repos/<app-id>` |
+| Output | One commit for each fix | On the feature branch in `<repo>` |
 
 ## Processes
 
@@ -67,7 +67,7 @@ A process is reusable. The task gives it the context for this stage. For `run-ma
 |---|---|
 | `check` | The row of `<item-id>` in the Manual checks table of `test-plan.md` |
 | `setup` | The Test data and setup table of `test-plan.md` |
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `commands` | The Check commands table of `workspace-setup.md` |
 | `baseline` | The Baseline table of `workspace-setup.md` |
 | `commitStyle` | The commit message convention in `02-plan-implementation/01-explore-codebase/codebase-findings.md`. If none is recorded, one short sentence in the imperative that says what the commit changes. The message never contains a check ID, a work item ID, an acceptance criterion ID or the name of jstack, the engine, a workflow or an AI tool |

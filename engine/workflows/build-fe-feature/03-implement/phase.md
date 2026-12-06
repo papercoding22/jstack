@@ -37,24 +37,24 @@ Every work item in the approved plan is coded on a branch, with its automated te
 
 ## Inputs and outputs
 
-Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. Each output is saved in the folder of the stage that produces it.
+Paths are relative to the feature folder, `<feature-folder>`. Each output is saved in the folder of the stage that produces it.
 
 | Type | Item | Description |
 |---|---|---|
 | Input | `02-plan-implementation/02-write-plan/implementation-plan.md` (required) | The approved plan and its work items |
 | Input | `02-plan-implementation/03-plan-tests/test-plan.md` (required) | The approved test plan |
 | Input | `02-plan-implementation/01-explore-codebase/codebase-findings.md` (required) | The repo state, check commands and conventions |
-| Input | `repos/<app-id>` (required) | The app's repository, cloned by you |
+| Input | `<repo>` (required) | The app's repository, cloned by you |
 | Output | `03-implement/01-prepare-workspace/workspace-setup.md` | The branch and the starting state of the checks, written from [the template](../../../templates/workflow-outputs/workspace-setup.md) |
 | Output | `03-implement/02-implement-work-items/implementation-summary.md` | What was built and how it was checked, written from [the template](../../../templates/workflow-outputs/implementation-summary.md) |
-| Output | Branch `feature/<feature-id>` in `repos/<app-id>` | One local commit for each work item. Nothing is pushed |
+| Output | Branch `feature/<feature-id>` in `<repo>` | One local commit for each work item. Nothing is pushed |
 
 ## Entry and exit criteria
 
 **Entry (the phase can start when):**
 
 - [ ] `implementation-plan.md` and `test-plan.md` are approved.
-- [ ] The app's repository is cloned in `repos/<app-id>`.
+- [ ] The app's repository is cloned at `<repo>`.
 
 **Exit (the phase is done when):**
 
@@ -70,7 +70,7 @@ Stages run in order.
 
 | Sequence | ID | Name | Description | Input | Output | Stage file |
 |---|---|---|---|---|---|---|
-| 1 | 01-prepare-workspace | Prepare Workspace | Create the branch and record the starting state of the checks | `codebase-findings.md`, `repos/<app-id>` | `workspace-setup.md` | [stage.md](01-prepare-workspace/stage.md) |
+| 1 | 01-prepare-workspace | Prepare Workspace | Create the branch and record the starting state of the checks | `codebase-findings.md`, `<repo>` | `workspace-setup.md` | [stage.md](01-prepare-workspace/stage.md) |
 | 2 | 02-implement-work-items | Implement Work Items | Code each work item with its tests, then summarize and check the result | `implementation-plan.md`, `test-plan.md`, `workspace-setup.md` | `implementation-summary.md` | [stage.md](02-implement-work-items/stage.md) |
 
 The code is the main result, and it lives in the repository. The summary is how you review it.

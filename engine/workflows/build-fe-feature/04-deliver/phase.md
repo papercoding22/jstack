@@ -37,7 +37,7 @@ The branch is reviewed, its manual checks are done, you have pull request text t
 
 ## Inputs and outputs
 
-Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. Each output is saved in the folder of the stage that produces it.
+Paths are relative to the feature folder, `<feature-folder>`. Each output is saved in the folder of the stage that produces it.
 
 | Type | Item | Description |
 |---|---|---|
@@ -46,7 +46,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Input | `02-plan-implementation/03-plan-tests/test-plan.md` (required) | The approved test plan, with its manual checks |
 | Input | `03-implement/01-prepare-workspace/workspace-setup.md` (required) | The branch, the check commands and the baseline |
 | Input | `03-implement/02-implement-work-items/implementation-summary.md` (required) | What was built, approved |
-| Input | `repos/<app-id>` (required) | The repository, on the feature branch |
+| Input | `<repo>` (required) | The repository, on the feature branch |
 | Output | `04-deliver/01-review-code/code-review.md` | The findings of the review, written from [the template](../../../templates/workflow-outputs/code-review.md) |
 | Output | `04-deliver/02-run-manual-checks/manual-check-results.md` | The result of each manual check, written from [the template](../../../templates/workflow-outputs/manual-check-results.md) |
 | Output | `04-deliver/03-prepare-pull-request/pull-request.md` | The review and check results and the pull request text, written from [the template](../../../templates/workflow-outputs/pull-request.md) |
@@ -58,7 +58,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 **Entry (the phase can start when):**
 
 - [ ] `implementation-summary.md` is approved.
-- [ ] The feature branch exists in `repos/<app-id>` and has the commits of every work item.
+- [ ] The feature branch exists in `<repo>` and has the commits of every work item.
 
 **Exit (the phase is done when):**
 
@@ -77,8 +77,8 @@ Stages run in order. Stage 4 runs in rounds.
 
 | Sequence | ID | Name | Description | Input | Output | Stage file |
 |---|---|---|---|---|---|---|
-| 1 | 01-review-code | Review Code | Review the whole branch and fix blocking findings | `feature-spec.md`, `implementation-plan.md`, `test-plan.md`, `implementation-summary.md`, `repos/<app-id>` | `code-review.md` | [stage.md](01-review-code/stage.md) |
-| 2 | 02-run-manual-checks | Run Manual Checks | Guide you through each manual check and fix defects | `test-plan.md`, `workspace-setup.md`, `repos/<app-id>` | `manual-check-results.md` | [stage.md](02-run-manual-checks/stage.md) |
+| 1 | 01-review-code | Review Code | Review the whole branch and fix blocking findings | `feature-spec.md`, `implementation-plan.md`, `test-plan.md`, `implementation-summary.md`, `<repo>` | `code-review.md` | [stage.md](01-review-code/stage.md) |
+| 2 | 02-run-manual-checks | Run Manual Checks | Guide you through each manual check and fix defects | `test-plan.md`, `workspace-setup.md`, `<repo>` | `manual-check-results.md` | [stage.md](02-run-manual-checks/stage.md) |
 | 3 | 03-prepare-pull-request | Prepare Pull Request | Run the final checks and write the pull request text | `workspace-setup.md`, `code-review.md`, `manual-check-results.md` | `pull-request.md` | [stage.md](03-prepare-pull-request/stage.md) |
 | 4 | 04-address-review-feedback | Address Review Feedback | Turn review comments into fix commits and draft replies until the pull request is merged | Review comments you paste, `workspace-setup.md` | `review-feedback.md` | [stage.md](04-address-review-feedback/stage.md) |
 

@@ -33,8 +33,6 @@ engine/
 ├── executor.md                                  # The role that runs a process for one task
 ├── orchestrator.md                              # The role that runs a workflow
 ├── docs/                                        # Explanations of engine concepts
-│   ├── project-entities/                        # The things we work on
-│   │   └── feature.md                           # What a feature is
 │   ├── workflow-entities/                       # The parts that make up a workflow
 │   │   ├── phase.md                             # What a phase is
 │   │   ├── process.md                           # What a process is
@@ -119,7 +117,7 @@ engine/
     └── fix-bug/                                 # Workflow for fixing a bug (empty)
 ```
 
-Run records are not stored here. A run is saved in the feature folder: `project/<release>/<app>/<feature>/workflow/<workflow-id>/<run-id>/`.
+Run records are not stored here. A run is saved in its feature folder: `<feature-folder>/workflow/<workflow-id>/<run-id>/`.
 
 Update this file when you add, move, rename or remove a file or folder in `engine/`.
 
@@ -129,7 +127,7 @@ The engine is files. An AI agent follows them: one session plays the [orchestrat
 
 ### Before you start
 
-1. Create the feature folder: `project/<release>/<app>/<feature>/`. For phases 2 and 3, clone the app's repository into `repos/<app-id>`, such as `repos/admin`.
+1. Create a feature folder, and for phases 2 to 4 clone the app's repository. The engine calls them `<feature-folder>` and `<repo>`, and you give their paths when you start a run. See [feature folder and repository](docs/workflow-entities/workflow-execution.md#feature-folder-and-repository).
 2. Give the agent the idea. Write it in `notes.md`, put files in `assets/` (designs, PDFs, exports), or say it in chat.
 3. Pick a workflow from [workflows.md](workflows/workflows.md). Today only `build-fe-feature` exists. All four phases are defined: Define Feature, Plan Implementation, Implement, and Review and Deliver. Implement and Review and Deliver change the repository on its own branch, with local commits only. The engine never pushes. You push the branch and open the pull request from text the agent writes, then bring the review comments. The run stays open, in rounds, until you say the pull request is merged.
 
@@ -137,7 +135,7 @@ The engine is files. An AI agent follows them: one session plays the [orchestrat
 
 Tell the agent which workflow and which feature:
 
-> Run `build-fe-feature` on `v1.0.0-example/admin/add-price-sort-product-list`.
+> Run `build-fe-feature` on the feature folder `features/price-sort`, with the repository at `code/admin`.
 
 The agent checks the feature exists, asks whether to reuse outputs it finds, creates `workflow/<workflow-id>/<run-id>/` in the feature folder and starts. See [how a run starts](docs/workflow-entities/workflow-execution.md#how-a-workflow-is-started-and-managed).
 

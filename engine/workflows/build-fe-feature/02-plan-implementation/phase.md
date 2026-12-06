@@ -37,12 +37,12 @@ The feature is ready to code: you know where the change goes, in what order, and
 
 ## Inputs and outputs
 
-Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. Each output is saved in the folder of the stage that produces it.
+Paths are relative to the feature folder, `<feature-folder>`. Each output is saved in the folder of the stage that produces it.
 
 | Type | Item | Description |
 |---|---|---|
 | Input | `01-define-feature/03-write-spec/feature-spec.md` (required) | The approved spec from phase 1 |
-| Input | `repos/<app-id>` (required) | The app's repository, cloned by you. `<app-id>` is the app folder name, such as `admin` |
+| Input | `<repo>` (required) | The app's repository, cloned by you |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | What the code shows, written from [the template](../../../templates/workflow-outputs/codebase-findings.md) |
 | Output | `02-plan-implementation/01-explore-codebase/questions-to-send.md` | Open questions grouped by who answers them, written from [the template](../../../templates/workflow-outputs/questions-to-send.md) |
 | Output | `02-plan-implementation/02-write-plan/implementation-plan.md` | The approach and the ordered work items, written from [the template](../../../templates/workflow-outputs/implementation-plan.md) |
@@ -53,7 +53,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 **Entry (the phase can start when):**
 
 - [ ] `feature-spec.md` is approved.
-- [ ] The app's repository is cloned in `repos/<app-id>`.
+- [ ] The app's repository is cloned at `<repo>`.
 
 **Exit (the phase is done when):**
 
@@ -70,7 +70,7 @@ Stages run in order.
 
 | Sequence | ID | Name | Description | Input | Output | Stage file |
 |---|---|---|---|---|---|---|
-| 1 | 01-explore-codebase | Explore Codebase | Read the code, answer the deferred questions and check the spec can be built | `feature-spec.md`, `repos/<app-id>` | `codebase-findings.md` | [stage.md](01-explore-codebase/stage.md) |
+| 1 | 01-explore-codebase | Explore Codebase | Read the code, answer the deferred questions and check the spec can be built | `feature-spec.md`, `<repo>` | `codebase-findings.md` | [stage.md](01-explore-codebase/stage.md) |
 | 2 | 02-write-plan | Write Plan | Write the implementation plan and the ordered work items, then check it | `feature-spec.md`, `codebase-findings.md` | `implementation-plan.md` | [stage.md](02-write-plan/stage.md) |
 | 3 | 03-plan-tests | Plan Tests | Map every acceptance criterion to a manual or automated check | `feature-spec.md`, `implementation-plan.md`, `codebase-findings.md` | `test-plan.md` | [stage.md](03-plan-tests/stage.md) |
 

@@ -12,8 +12,8 @@ role: ""                            # The role from the task row in the stage, o
 attempt: 1                          # A retry gets a new file with the next number
 status: running                     # running | waiting_for_input | completed | failed | cancelled
 currentStep: "{{step-id}}"
-startedAt: "{{YYYY-MM-DDTHH:MM+07:00}}"
-updatedAt: "{{YYYY-MM-DDTHH:MM+07:00}}"
+startedAt: "{{YYYY-MM-DDTHH:MM±HH:MM}}"
+updatedAt: "{{YYYY-MM-DDTHH:MM±HH:MM}}"
 finishedAt: ""
 ---
 

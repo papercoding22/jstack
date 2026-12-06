@@ -47,7 +47,7 @@ Every review comment has an outcome, and the pull request is merged.
 | Input | `01-define-feature/03-write-spec/feature-spec.md`, `02-plan-implementation/02-write-plan/implementation-plan.md`, `02-plan-implementation/03-plan-tests/test-plan.md` | To check each comment against what was agreed |
 | Input | `03-implement/01-prepare-workspace/workspace-setup.md` | The check commands and the baseline |
 | Output | `04-deliver/04-address-review-feedback/review-feedback.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/review-feedback.md) |
-| Output | One commit for each fixed comment | On the feature branch in `repos/<app-id>` |
+| Output | One commit for each fixed comment | On the feature branch in `<repo>` |
 
 ## Processes
 
@@ -78,7 +78,7 @@ A process is reusable. The task gives it the context for this stage. For `handle
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `comment` | The row of `<item-id>` in the Comments table of `review-feedback.md` |
 | `context` | `feature-spec.md`, `implementation-plan.md` and `test-plan.md` |
 | `commands` | The Check commands table of `workspace-setup.md` |
@@ -92,7 +92,7 @@ A process is reusable. The task gives it the context for this stage. For `handle
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `commands` | The Check commands table of `workspace-setup.md` |
 | `baseline` | The Baseline table of `workspace-setup.md` |
 | `results` | New rows in the Checks after each round table of `review-feedback.md`, for this round |

@@ -67,7 +67,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `repo` | `repos/<app-id>`, on the branch in `workspace-setup.md` |
+| `repo` | `<repo>`, on the branch in `workspace-setup.md` |
 | `commands` | The Check commands table of `workspace-setup.md` |
 | `baseline` | The Baseline table of `workspace-setup.md` |
 | `results` | The Final checks table of `pull-request.md`, in the Now column |

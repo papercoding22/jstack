@@ -57,7 +57,7 @@ The task gives a value for each name.
 - Do not guess a path. If `repoPath` is missing, ask.
 - Record uncommitted changes as they are. Do not hide them.
 
-Example: "repos/admin is missing. Please clone the admin app there."
+Example: "The repository at the given path is missing. Please clone the app there."
 
 ## Acceptance criteria
 

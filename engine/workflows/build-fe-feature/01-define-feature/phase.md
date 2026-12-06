@@ -37,7 +37,7 @@ The feature is clear enough to plan: what it does, how it looks and how to check
 
 ## Inputs and outputs
 
-Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. Each output is saved in the folder of the stage that produces it.
+Paths are relative to the feature folder, `<feature-folder>`. Each output is saved in the folder of the stage that produces it.
 
 | Type | Item | Description |
 |---|---|---|

@@ -62,13 +62,13 @@ Task progress and results belong to the process handoffs. Only the orchestrator 
 
 ## Start a run
 
-You start a run with a plain request, for example: "Run `build-fe-feature` on `v1.0.0-example/admin/add-price-sort-product-list`."
+You start a run with the workflow ID, the feature folder and, from phase 2, the repository. For example: "Run `build-fe-feature` on the feature folder `features/price-sort`, with the repository at `code/admin`."
 
-1. Check that the workflow, release, app and feature exist.
+1. Check that the workflow and the feature folder exist. The feature folder and the repository are the run's [two places](docs/workflow-entities/workflow-execution.md#feature-folder-and-repository).
 2. Check that the feature has no unfinished run of this workflow. If it has, ask whether to resume it.
 3. Check for existing outputs, such as an approved `feature-spec.md`. Ask whether to reuse or redo each one. Only an output in its final state can be reused: `confirmed`, `complete` or `approved`. For a reused output, mark the stage that produces it as skipped, with the reason in History. Its tasks have no handoffs and count as complete.
 4. Create `workflow/<workflow-id>/<run-id>/` in the feature folder.
-5. Write `workflow-execution.md` from [the template](templates/workflow-entities/workflow-execution.md), with status `running` and the first phase and stage.
+5. Write `workflow-execution.md` from [the template](templates/workflow-entities/workflow-execution.md), with status `running`, `featureFolder`, `repo`, and the first phase and stage. If the repository is not given yet, leave `repo` empty and ask for it before the first stage that needs it.
 
 ## Run loop
 
@@ -138,7 +138,7 @@ Use the plain-text symbols if the terminal may not show the others.
 
 ```text
 Workflow  build-fe-feature   run-001
-Feature   v1.0.0-example / admin / add-price-sort-product-list
+Feature   add-price-sort-product-list
 Status    ⏸ waiting for input          Phase 1 of 1 · Stage 2 of 3
 
 Phase 01-define-feature   [██████░░░░] 3 of 6 tasks done

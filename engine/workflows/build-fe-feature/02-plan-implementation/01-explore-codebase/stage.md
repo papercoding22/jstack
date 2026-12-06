@@ -42,7 +42,7 @@ You know what the code offers, and every part of the spec can be built as writte
 | Type | Item | Description |
 |---|---|---|
 | Input | `01-define-feature/03-write-spec/feature-spec.md` | The approved spec |
-| Input | `repos/<app-id>` | The app's repository, cloned by you |
+| Input | `<repo>` | The app's repository, cloned by you |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/codebase-findings.md) |
 | Output | `02-plan-implementation/01-explore-codebase/questions-to-send.md` | The open questions, grouped by who answers them, ready for you to send |
 
@@ -64,7 +64,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 | Name | Value |
 |---|---|
-| `repoPath` | `repos/<app-id>`, where `<app-id>` is the app folder of the feature, such as `repos/admin` |
+| `repoPath` | `<repo>`, from the run header |
 | `expectedBranch` | The branch you name, if any |
 | `repo` | The Repository table of `codebase-findings.md` |
 
@@ -92,7 +92,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 
 ## Rules
 
-- Read only `repos/<app-id>` and the files of this feature. Never change the repository.
+- Read only `<repo>` and the files of this feature. Never change the repository.
 - If the repository is missing, ask you to clone it. Do not clone it.
 - `analyze-code` is run by a sub-agent when the agent can start one, so the code reading stays out of the main session. See [Delegating a process](../../../../orchestrator.md#delegating-a-process).
 - Code first: answer a deferred question from the code before asking. Ask only what the code cannot answer.

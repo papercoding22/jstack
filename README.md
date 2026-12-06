@@ -14,6 +14,8 @@
 ├── AGENTS.md           # Main instructions for AI agents
 ├── CLAUDE.md           # Imports AGENTS.md
 ├── README.md           # Project and folder structure (this file)
+├── docs/               # How this repository uses the engine
+│   └── feature.md      # What a feature is and where its folder lives
 ├── draft.md            # Draft notes
 ├── engine/             # AI Agent Workflow Engine: definitions, templates, docs and the orchestrator and executor rules (see engine/README.md)
 ├── project/            # Release management: releases and the current one
@@ -31,6 +33,6 @@
 
 `assets/` folders store supporting files such as PDFs, spreadsheets and images (for example, exports from Figma). Put each file at the narrowest level that covers everything using it. `assets` is a reserved name, so no app or feature can be called that.
 
-Outputs and run records are described in [engine/README.md](engine/README.md) and [engine/docs/project-entities/feature.md](engine/docs/project-entities/feature.md).
+Outputs and run records are described in [engine/README.md](engine/README.md) and [docs/feature.md](docs/feature.md).
 
 Document each new folder and its responsibility here when it is added. Releases, apps and features follow the placeholders above and do not need their own entries.

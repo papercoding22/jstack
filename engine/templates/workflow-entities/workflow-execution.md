@@ -2,14 +2,14 @@
 id: "{{run-id}}"                    # Same as the folder name, e.g. run-001
 workflowId: "{{workflow-id}}"
 workflowVersion: 1
-releaseId: "{{release}}"
-appId: "{{app}}"
 featureId: "{{feature}}"
+featureFolder: "{{path}}"              # Where outputs and run records go
+repo: "{{path}}"                       # The code repository; empty until a stage needs it
 status: pending                     # pending | running | waiting_for_input | paused | completed | failed | cancelled
 currentPhase: "{{phase-id}}"
 currentStage: "{{stage-id}}"
-startedAt: "{{YYYY-MM-DDTHH:MM+07:00}}"
-updatedAt: "{{YYYY-MM-DDTHH:MM+07:00}}"
+startedAt: "{{YYYY-MM-DDTHH:MM±HH:MM}}"
+updatedAt: "{{YYYY-MM-DDTHH:MM±HH:MM}}"
 finishedAt: ""
 ---
 

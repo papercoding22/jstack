@@ -46,6 +46,17 @@ When you propose or summarize a change, name the principle behind each decision.
 
 Every new document starts from the skeleton in [engine/templates/document.md](engine/templates/document.md). These files do not need it, and no others: every `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md`, and `engine/workflows/workflows.md`.
 
+## Running the engine
+
+The engine in `engine/` knows only two places by name. In this repository they are:
+
+| Engine name | Path here |
+|---|---|
+| `<feature-folder>` | `project/<release>/<app>/<feature>/` |
+| `<repo>` | `repos/<app>` |
+
+Give both paths when you start a run.
+
 ## Skills
 
 - Write each skill once, in `.agents/skills/<name>/SKILL.md`, where Codex reads it. Link it from `.claude/skills/<name>`, where Claude Code reads it: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.

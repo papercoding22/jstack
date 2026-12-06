@@ -2,7 +2,7 @@
 id: "build-fe-feature"
 name: "Build FE Feature"
 description: "Workflow for building a front-end feature"
-version: 14
+version: 15
 status: draft
 ---
 
@@ -30,7 +30,7 @@ The workflow takes a front-end feature, described in a Confluence spec, a Figma 
 
 ## Background Context
 
-A [feature](../../docs/project-entities/feature.md) is one change in an app that users can notice. This [workflow](../../docs/workflow-entities/workflow.md) is how one is built. Each run is recorded as a [workflow execution](../../docs/workflow-entities/workflow-execution.md) in the feature folder.
+A feature is one change in an app that users can notice. This [workflow](../../docs/workflow-entities/workflow.md) is how one is built. Each run is recorded as a [workflow execution](../../docs/workflow-entities/workflow-execution.md) in the feature folder.
 
 ## Goal
 
@@ -40,7 +40,7 @@ A front-end feature is built as agreed in its approved spec and is ready for rev
 
 ```mermaid
 flowchart TD
-  IN(["Input: Confluence spec, Figma, short idea or ticket, API docs, notes, app repo in repos/app-id"])
+  IN(["Input: Confluence spec, Figma, short idea or ticket, API docs, notes, app repository"])
 
   subgraph P1["Phase 1: Define Feature"]
     subgraph S11["01 Collect Inputs"]
@@ -133,7 +133,7 @@ How to read it:
 
 ## Inputs and outputs
 
-Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. Each output is saved in the folder of the phase and stage that produce it.
+Paths are relative to the feature folder, `<feature-folder>`. Each output is saved in the folder of the phase and stage that produce it.
 
 | Type | Item | Description |
 |---|---|---|
@@ -143,7 +143,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Input | API docs (optional) | Links or files in `assets/` |
 | Input | Extra context (optional) | Your explanations in `notes.md` or in chat |
 | Input | Review comments (from phase 4) | Pasted by you in chat or a file under `assets/`, after you open the pull request |
-| Input | App repository (required from phase 2) | The app's repository, cloned by you in `repos/<app-id>`. Phase 3 changes it on its own branch |
+| Input | App repository (required from phase 2) | The app's repository at `<repo>`, cloned by you. Phase 3 changes it on its own branch |
 | Output | `01-define-feature/03-write-spec/feature-spec.md` | The approved feature spec |
 | Output | `01-define-feature/02-analyze-and-clarify/questions-to-send.md`, `02-plan-implementation/01-explore-codebase/questions-to-send.md` | Open questions grouped by who answers them, for you to send |
 | Output | `02-plan-implementation/01-explore-codebase/codebase-findings.md` | What the code shows about building the feature |
@@ -151,7 +151,7 @@ Paths are relative to the feature folder, `project/<release>/<app>/<feature>/`. 
 | Output | `02-plan-implementation/03-plan-tests/test-plan.md` | How each acceptance criterion will be checked |
 | Output | `03-implement/01-prepare-workspace/workspace-setup.md` | The branch and the starting state of the repo checks |
 | Output | `03-implement/02-implement-work-items/implementation-summary.md` | What was built and how it was checked |
-| Output | Branch `feature/<feature-id>` | One local commit for each work item, in `repos/<app-id>`. Nothing is pushed |
+| Output | Branch `feature/<feature-id>` | One local commit for each work item, in `<repo>`. Nothing is pushed |
 | Output | `04-deliver/01-review-code/code-review.md` | What the review of the whole branch found |
 | Output | `04-deliver/02-run-manual-checks/manual-check-results.md` | The result of each manual check |
 | Output | `04-deliver/03-prepare-pull-request/pull-request.md` | The final check results and the pull request title and description |
