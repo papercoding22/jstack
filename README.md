@@ -4,8 +4,12 @@
 
 ```text
 .
+├── .agents/
+│   └── skills/         # Agent skills, read by Codex. Each skill is a folder with SKILL.md
+│       └── run-workflow/   # Run or resume an engine workflow on one feature folder
 ├── .claude/
-│   └── settings.json   # Claude Code project settings
+│   ├── settings.json   # Claude Code project settings
+│   └── skills/         # Links to the skills in .agents/skills, read by Claude Code
 ├── .gitignore          # Files git does not track
 ├── AGENTS.md           # Main instructions for AI agents
 ├── CLAUDE.md           # Imports AGENTS.md

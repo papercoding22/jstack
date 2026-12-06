@@ -53,7 +53,12 @@ Only what the reader needs to understand the rest.
 The body.
 ```
 
-Files that are only for agents or only list things do not need the skeleton: `AGENTS.md`, `CLAUDE.md`, `README.md` and `engine/workflows/workflows.md`.
+Files that are only for agents or only list things do not need the skeleton: `AGENTS.md`, `CLAUDE.md`, `README.md`, `engine/workflows/workflows.md` and every `SKILL.md`.
+
+## Skills
+
+- Write each skill once, in `.agents/skills/<name>/SKILL.md`, where Codex reads it. Link it from `.claude/skills/<name>`, where Claude Code reads it: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+- A skill only points to the engine files. Keep rules in the engine, not in a skill.
 
 ## Writing style
 
