@@ -1,0 +1,87 @@
+---
+id: "01-collect-inputs"
+name: "Collect Inputs"
+description: "Gather the sources and agree what to read"
+sequence: 1
+status: draft
+requiresApproval: false
+rounds: false
+---
+
+# Collect Inputs
+
+> Purpose: define stage 1 of the Define Feature phase.
+>
+> Owner: Trung | Last reviewed: 2026-12-06
+
+## Table of Contents
+
+- [TL;DR](#tldr)
+- [Background Context](#background-context)
+- [Goal](#goal)
+- [Inputs and outputs](#inputs-and-outputs)
+- [Processes](#processes)
+- [Process inputs and outputs](#process-inputs-and-outputs)
+- [Rules](#rules)
+- [Exit criteria](#exit-criteria)
+
+## TL;DR
+
+The stage lists every source, checks the agent can open each one and agrees which parts to read. The result is `feature-sources.md`.
+
+## Background Context
+
+Sources such as designs and documents are often large. Agreeing the focus first keeps later reading small and relevant. This is the first [stage](../../../../docs/workflow-entities/stage.md) of the [Define Feature phase](../phase.md).
+
+## Goal
+
+Every source is reachable, and you and the agent agree which parts matter for this feature.
+
+## Inputs and outputs
+
+| Type | Item | Description |
+|---|---|---|
+| Input | Short idea or ticket | In chat, `notes.md` or `assets/` |
+| Input | Figma, Confluence, Jira and API doc links (optional) | Given in chat or `notes.md` |
+| Output | `01-define-feature/01-collect-inputs/feature-sources.md` | In the stage folder of the feature, written from [the template](../../../../templates/workflow-outputs/feature-sources.md) |
+
+## Processes
+
+Each task is carried out by exactly one process.
+
+| ID | Name | Description | Depends on | Repeat for | Process |
+|---|---|---|---|---|---|
+| register-sources | Register Sources | List every source and check the agent can open it | none | none | [register-sources](../../../../processes/register-sources.md) |
+| set-focus | Set Focus | Skim names and headings, propose what to read, then apply your corrections | register-sources | none | [set-focus](../../../../processes/set-focus.md) |
+
+## Process inputs and outputs
+
+A process is reusable. The task gives it the context for this stage. The output is `01-define-feature/01-collect-inputs/feature-sources.md`. `register-sources` creates it from [the template](../../../../templates/workflow-outputs/feature-sources.md) and fills the Sources table. `set-focus` fills the Focus table, the confirmation in the header, and the TL;DR and Background Context.
+
+### register-sources
+
+| Name | Value |
+|---|---|
+| `sourceHints` | The short idea or ticket, and the Figma, Confluence, Jira and API doc links, given in chat or `notes.md`, plus files in `assets/` |
+| `notesFile` | `notes.md` in the feature folder |
+| `sources` | The Sources table of `feature-sources.md` |
+
+### set-focus
+
+| Name | Value |
+|---|---|
+| `sources` | The result of `register-sources` |
+| `purpose` | Build the feature described in the short idea |
+| `focus` | The Focus table of `feature-sources.md`, then its TL;DR and Background Context |
+| `confirmation` | `status: confirmed`, `confirmedBy` and `confirmedAt` in the header of `feature-sources.md` |
+
+## Rules
+
+- Save an idea or context given in chat to `notes.md`, with who said it and the date. List it as a source.
+- Skim only structure here: Figma page and frame names, document headings and ticket titles.
+- If a source cannot be opened, ask for an export (PDF or pasted text) in `assets/`. Wait if the source is needed.
+
+## Exit criteria
+
+- [ ] Every source in `feature-sources.md` is readable, or marked as not needed.
+- [ ] A person has confirmed the focus, and `feature-sources.md` has `status: confirmed`.

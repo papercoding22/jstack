@@ -1,0 +1,103 @@
+---
+id: "02-analyze-and-clarify"
+name: "Analyze and Clarify"
+description: "Read the focused sources and resolve gaps"
+sequence: 2
+status: draft
+requiresApproval: false
+rounds: false
+---
+
+# Analyze and Clarify
+
+> Purpose: define stage 2 of the Define Feature phase.
+>
+> Owner: Trung | Last reviewed: 2026-12-06
+
+## Table of Contents
+
+- [TL;DR](#tldr)
+- [Background Context](#background-context)
+- [Goal](#goal)
+- [Inputs and outputs](#inputs-and-outputs)
+- [Processes](#processes)
+- [Process inputs and outputs](#process-inputs-and-outputs)
+- [Rules](#rules)
+- [Exit criteria](#exit-criteria)
+
+## TL;DR
+
+The stage reads the focused sources, then asks about gaps, giving a proposed answer with each question. The result is `feature-discovery.md`.
+
+## Background Context
+
+It runs after the focus is confirmed in [Collect Inputs](../01-collect-inputs/stage.md). `analyze-requirement` and `analyze-design` do not depend on each other. `clarify-gaps` runs when both are done.
+
+## Goal
+
+The requirement and design are understood, and no blocking question is open.
+
+## Inputs and outputs
+
+| Type | Item | Description |
+|---|---|---|
+| Input | `01-define-feature/01-collect-inputs/feature-sources.md` | The confirmed focus |
+| Output | `01-define-feature/02-analyze-and-clarify/feature-discovery.md` | In the stage folder of the feature, combined from the handoffs using [the template](../../../../templates/workflow-outputs/feature-discovery.md) |
+| Output | Findings | Recorded in the process handoffs, each with its source |
+| Output | Questions and answers | Recorded in the process handoffs |
+
+## Processes
+
+Each task is carried out by exactly one process.
+
+| ID | Name | Description | Depends on | Repeat for | Process |
+|---|---|---|---|---|---|
+| analyze-requirement | Analyze Requirement | Read the focused documents and tickets | none | none | [analyze-requirement](../../../../processes/analyze-requirement.md) |
+| analyze-design | Analyze Design | Read the focused Figma frames: screens, states and components | none | none | [analyze-design](../../../../processes/analyze-design.md) |
+| clarify-gaps | Clarify Gaps | Ask about missing or conflicting information | analyze-requirement, analyze-design | none | [clarify-gaps](../../../../processes/clarify-gaps.md) |
+
+## Process inputs and outputs
+
+A process is reusable. The task gives it the context for this stage.
+
+### analyze-requirement
+
+| Name | Value |
+|---|---|
+| `documents` | The written sources and parts listed under Read in `01-define-feature/01-collect-inputs/feature-sources.md`: notes, tickets, documents and API docs |
+| `purpose` | Build the feature described in the short idea |
+| `areas` | Goal, scope, user flow, business rule, data and API, non-functional |
+| `findings` | Recorded in the process handoff |
+
+### analyze-design
+
+| Name | Value |
+|---|---|
+| `designs` | The design sources and frames listed under Read in `01-define-feature/01-collect-inputs/feature-sources.md` |
+| `purpose` | Build the feature described in the short idea |
+| `states` | Default, loading, empty, error, success |
+| `screens` | Recorded in the Result of the process handoff |
+| `findings` | Recorded in the process handoff |
+
+### clarify-gaps
+
+| Name | Value |
+|---|---|
+| `knownInformation` | `01-define-feature/01-collect-inputs/feature-sources.md` and the results of `analyze-requirement` and `analyze-design` |
+| `checklist` | Scope; users and permissions; behavior and default; control; missing, equal, very large or invalid data; pagination, search, filters and ordering; remembered state; loading, empty, error and success states; backend fields and endpoints; performance, accessibility, languages and analytics |
+| `answers` | Recorded in the process handoff |
+| `report` | `01-define-feature/02-analyze-and-clarify/feature-discovery.md`, using [the template](../../../../templates/workflow-outputs/feature-discovery.md) |
+
+## Rules
+
+- Read only what `feature-sources.md` lists.
+- The analyze tasks read only what the focus lists. Anything else they would need is recorded as "not covered", with the reason. `clarify-gaps` treats each one as a gap and asks you. If you approve reading it, add it to `feature-sources.md` and run that analyze task again as a new attempt.
+- Give a proposed answer and its reason with each question. It counts only after a person approves or changes it. No reply or a skip is not approval.
+- If sources conflict, ask. Do not pick one silently.
+- Without a Figma design, skip `analyze-design` and record why.
+
+## Exit criteria
+
+- [ ] Every focused source has been read.
+- [ ] `feature-discovery.md` is written and has `status: complete`.
+- [ ] No blocking question is open. A question is blocking if its answer could change scope, behavior or acceptance criteria, unless a person agrees to defer it.
