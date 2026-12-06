@@ -90,7 +90,7 @@ One agent session plays two roles. As the **orchestrator**, it decides what runs
 
 ### Start
 
-You start a run with the workflow ID, the feature folder and, from phase 2, the repository. For example: "Run `build-fe-feature` on the feature folder `features/price-sort`, with the repository at `code/admin`."
+You start a run with the workflow ID, the feature folder and the repository: from phase 2 for `build-fe-feature`, from phase 1 for `build-ui-foundation`. For example: "Run `build-fe-feature` on the feature folder `features/price-sort`, with the repository at `code/admin`."
 
 1. Check that the workflow and the feature folder exist.
 2. Check the feature has no unfinished run of this workflow. If it has, ask whether to resume it.

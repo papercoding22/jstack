@@ -167,6 +167,7 @@ The process handoff is the only handoff object. There are no task, stage, phase 
 | Workflow | Status | What it does |
 |---|---|---|
 | `build-fe-feature` | draft | Builds a front-end feature in four phases: Define Feature, Plan Implementation, Implement, and Review and Deliver. It ends when you say the pull request is merged |
+| `build-ui-foundation` | draft | Builds shared UI components, layouts and design tokens in the same four phases, reading the code in phase 1 and moving existing usages to the new pieces |
 | `fix-bug` | empty | Not defined yet |
 
 ## Limits and open items

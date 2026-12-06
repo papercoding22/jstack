@@ -74,6 +74,7 @@ engine/
 │   │   ├── feature-discovery.md                 # What was learned from the sources
 │   │   ├── feature-sources.md                   # What to read and what to skip
 │   │   ├── feature-spec.md                      # What the feature must do
+│   │   ├── foundation-spec.md                   # The tokens, components and usages a UI foundation covers
 │   │   ├── implementation-plan.md               # How the feature will be built
 │   │   ├── implementation-summary.md            # What was built and how it was checked
 │   │   ├── manual-check-results.md              # The result of each manual check
@@ -114,6 +115,27 @@ engine/
     │       ├── 02-run-manual-checks/stage.md    # Stage 2
     │       ├── 03-prepare-pull-request/stage.md # Stage 3
     │       └── 04-address-review-feedback/stage.md # Stage 4
+    ├── build-ui-foundation/                     # Workflow for building shared UI components, layouts and design tokens
+    │   ├── workflow.md                          # Workflow definition, with its phases and stages
+    │   ├── 01-define-foundation/                # Phase 1: define the foundation, reading the design and the code
+    │   │   ├── phase.md                         # Phase definition
+    │   │   ├── 01-collect-inputs/stage.md       # Stage 1
+    │   │   ├── 02-analyze-and-clarify/stage.md  # Stage 2
+    │   │   └── 03-write-spec/stage.md           # Stage 3
+    │   ├── 02-plan-implementation/              # Phase 2: plan the implementation
+    │   │   ├── phase.md                         # Phase definition
+    │   │   ├── 01-write-plan/stage.md           # Stage 1
+    │   │   └── 02-plan-tests/stage.md           # Stage 2
+    │   ├── 03-implement/                        # Phase 3: implement the plan
+    │   │   ├── phase.md                         # Phase definition
+    │   │   ├── 01-prepare-workspace/stage.md    # Stage 1
+    │   │   └── 02-implement-work-items/stage.md # Stage 2
+    │   └── 04-deliver/                          # Phase 4: review and deliver
+    │       ├── phase.md                         # Phase definition
+    │       ├── 01-review-code/stage.md          # Stage 1
+    │       ├── 02-run-manual-checks/stage.md    # Stage 2
+    │       ├── 03-prepare-pull-request/stage.md # Stage 3
+    │       └── 04-address-review-feedback/stage.md # Stage 4
     └── fix-bug/                                 # Workflow for fixing a bug (empty)
 ```
 
@@ -127,9 +149,9 @@ The engine is files. An AI agent follows them: one session plays the [orchestrat
 
 ### Before you start
 
-1. Create a feature folder, and for phases 2 to 4 clone the app's repository. The engine calls them `<feature-folder>` and `<repo>`, and you give their paths when you start a run. See [feature folder and repository](docs/workflow-entities/workflow-execution.md#feature-folder-and-repository).
+1. Create a feature folder, and clone the app's repository: from phase 2 for `build-fe-feature`, from phase 1 for `build-ui-foundation`. The engine calls them `<feature-folder>` and `<repo>`, and you give their paths when you start a run. See [feature folder and repository](docs/workflow-entities/workflow-execution.md#feature-folder-and-repository).
 2. Give the agent the idea. Write it in `notes.md`, put files in `assets/` (designs, PDFs, exports), or say it in chat.
-3. Pick a workflow from [workflows.md](workflows/workflows.md). Today only `build-fe-feature` exists. All four phases are defined: Define Feature, Plan Implementation, Implement, and Review and Deliver. Implement and Review and Deliver change the repository on its own branch, with local commits only. The engine never pushes. You push the branch and open the pull request from text the agent writes, then bring the review comments. The run stays open, in rounds, until you say the pull request is merged.
+3. Pick a workflow from [workflows.md](workflows/workflows.md). Use `build-fe-feature` for a feature users notice, and `build-ui-foundation` for shared components, layouts and design tokens that many features use. In `build-fe-feature`, all four phases are defined: Define Feature, Plan Implementation, Implement, and Review and Deliver. Implement and Review and Deliver change the repository on its own branch, with local commits only. The engine never pushes. You push the branch and open the pull request from text the agent writes, then bring the review comments. The run stays open, in rounds, until you say the pull request is merged.
 
 ### Run a workflow
 

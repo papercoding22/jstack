@@ -7,4 +7,5 @@
 | ID | Name | Description | Status | Folder |
 |---|---|---|---|---|
 | build-fe-feature | Build FE Feature | Workflow for building a front-end feature | draft | [build-fe-feature/](build-fe-feature/) |
+| build-ui-foundation | Build UI Foundation | Workflow for building shared UI components, layouts and design tokens | draft | [build-ui-foundation/](build-ui-foundation/) |
 | fix-bug | Fix Bug | Workflow for fixing a bug | draft | [fix-bug/](fix-bug/) |
