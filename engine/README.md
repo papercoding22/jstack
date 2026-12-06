@@ -27,6 +27,7 @@ Files in `engine/` are definitions: what should happen. A run is one use of a de
 ```text
 engine/
 ├── AGENTS.md                                    # Main instructions for AI agents in engine/
+├── ARCHITECTURE.md                              # How the engine is built and why
 ├── CLAUDE.md                                    # Imports AGENTS.md
 ├── README.md                                    # This file: the folder structure
 ├── executor.md                                  # The role that runs a process for one task

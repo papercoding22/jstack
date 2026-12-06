@@ -6,7 +6,7 @@ The main instruction source for AI agents working in `engine/`.
 
 1. Follow the root [AGENTS.md](../AGENTS.md).
 2. Read this file.
-3. Read [README.md](README.md) to understand the engine folder structure.
+3. Read [README.md](README.md) to understand the engine folder structure, and [ARCHITECTURE.md](ARCHITECTURE.md) to understand how the engine works.
 4. When asked to run or resume a workflow, follow [orchestrator.md](orchestrator.md).
 5. When running a process for a task, follow [executor.md](executor.md).
 
