@@ -64,6 +64,10 @@ engine/
 │   ├── run-manual-check.md                      # Guide a person through one manual check and fix defects
 │   ├── set-focus.md                             # Agree which parts of the sources to read
 │   └── write-document.md                        # Write a document from a template using sourced information
+├── roles/                                       # Role profiles a task can run as, named in the stage's Role column
+│   ├── senior-frontend.md                       # Builds UI changes that match the repo, the design and the spec
+│   ├── senior-qa.md                             # Plans and runs checks that prove the feature works
+│   └── tech-lead.md                             # Plans work items, order, risks and tests
 ├── templates/                                   # Blank files to copy when creating definitions, records and outputs
 │   ├── document.md                              # The skeleton every document starts with
 │   ├── workflow-outputs/                        # Documents a workflow produces about a feature
