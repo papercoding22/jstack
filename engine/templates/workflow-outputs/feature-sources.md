@@ -16,6 +16,7 @@ confirmedAt: ""                     # YYYY-MM-DD
 - [TL;DR](#tldr)
 - [Background Context](#background-context)
 - [Sources](#sources)
+- [Search terms](#search-terms)
 - [Focus](#focus)
 - [Added after confirmation](#added-after-confirmation)
 
@@ -33,13 +34,21 @@ confirmedAt: ""                     # YYYY-MM-DD
 |---|---|---|---|---|
 | SRC-1 | {{Figma, Jira, Confluence, API doc, note or file}} | {{title}} | {{link or path in assets/}} | {{readable, export needed or not needed}} |
 
+## Search terms
+
+The words this feature is described with. A term found in no passage may point to a gap.
+
+| Term | From | Passages found |
+|---|---|---|
+| {{term}} | {{purpose, the person, or the source that uses this name}} | {{number, or "none"}} |
+
 ## Focus
 
-Read only what is listed under "Read".
+One row per passage. Read only the rows marked `read`.
 
-| Source | Read | Skip | Why |
-|---|---|---|---|
-| SRC-1 | {{frames, pages, headings or ticket numbers, with links}} | {{parts to ignore}} | {{why it matters to this feature}} |
+| Source | Location | Quote | Decision | Why |
+|---|---|---|---|---|
+| SRC-1 | {{heading path or anchor, ticket number, or frame or node ID, with a link}} | {{one or two sentences that show why it matters, or "no hit"}} | {{read or skip}} | {{why it matters, or does not matter, to this feature}} |
 
 ## Added after confirmation
 

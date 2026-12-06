@@ -52,11 +52,11 @@ Each task is carried out by exactly one process.
 | ID | Name | Description | Depends on | Repeat for | Process |
 |---|---|---|---|---|---|
 | register-sources | Register Sources | List every source and check the agent can open it | none | none | [register-sources](../../../../processes/register-sources.md) |
-| set-focus | Set Focus | Skim names and headings, propose what to read, then apply your corrections | register-sources | none | [set-focus](../../../../processes/set-focus.md) |
+| set-focus | Set Focus | Search the sources for the feature's terms, propose the passages to read, then apply your corrections | register-sources | none | [set-focus](../../../../processes/set-focus.md) |
 
 ## Process inputs and outputs
 
-A process is reusable. The task gives it the context for this stage. The output is `01-define-feature/01-collect-inputs/feature-sources.md`. `register-sources` creates it from [the template](../../../../templates/workflow-outputs/feature-sources.md) and fills the Sources table. `set-focus` fills the Focus table, the confirmation in the header, and the TL;DR and Background Context.
+A process is reusable. The task gives it the context for this stage. The output is `01-define-feature/01-collect-inputs/feature-sources.md`. `register-sources` creates it from [the template](../../../../templates/workflow-outputs/feature-sources.md) and fills the Sources table. `set-focus` fills the Search terms and Focus tables, the confirmation in the header, and the TL;DR and Background Context.
 
 ### register-sources
 
@@ -72,13 +72,15 @@ A process is reusable. The task gives it the context for this stage. The output 
 |---|---|
 | `sources` | The result of `register-sources` |
 | `purpose` | Build the feature described in the short idea |
+| `searchTerms` | Names for the feature, its screens or its fields that you gave in chat or `notes.md` |
+| `terms` | The Search terms table of `feature-sources.md` |
 | `focus` | The Focus table of `feature-sources.md`, then its TL;DR and Background Context |
 | `confirmation` | `status: confirmed`, `confirmedBy` and `confirmedAt` in the header of `feature-sources.md` |
 
 ## Rules
 
 - Save an idea or context given in chat to `notes.md`, with who said it and the date. List it as a source.
-- Skim only structure here: Figma page and frame names, document headings and ticket titles.
+- Before the focus is confirmed, read only the structure of each source and the lines around each search hit: Figma page and frame names, document headings and ticket titles.
 - If a source cannot be opened, ask for an export (PDF or pasted text) in `assets/`. Wait if the source is needed.
 
 ## Exit criteria
