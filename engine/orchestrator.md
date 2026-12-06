@@ -45,7 +45,7 @@ There is one orchestrator per run. The idea is explained in [docs/workflow-roles
 ## What it does not do
 
 - It does not run process steps. The executor does.
-- It does not edit a handoff while its process is running.
+- It does not edit a handoff while its process is running. The one exception: when a sub-agent has ended and left its handoff `running`, the orchestrator closes it as failed. See [Delegating a process](#delegating-a-process).
 - It does not copy handoff content into `workflow-execution.md`. A task's status is read from its handoff.
 - It does not decide how to do the work. The process does.
 
@@ -93,12 +93,16 @@ Tasks run one at a time for now. Tasks whose dependencies allow it could run in 
 A process with `delegate: true` may be run by a sub-agent, so that a large read stays out of your context. You are still the only orchestrator.
 
 1. Create the handoff as usual, with the input values in it. Add to Decisions: "Delegated to a sub-agent".
-2. Start a sub-agent. Give it the path of [executor.md](executor.md), the process file and the handoff, and tell it to follow "When you are a sub-agent".
-3. Wait. It replies with the handoff path and its status only.
-4. Read the handoff yourself and check the status, the step results and the acceptance criteria, as for any task. Never rely on the reply alone.
-5. If the handoff is `waiting_for_input`, ask the person its question, write the answer in the handoff, and resume the sub-agent or start a new one on the same handoff.
-6. If a sub-agent fails or leaves the handoff unfinished, treat it as a failed attempt. See [Failure and retry](#failure-and-retry).
-7. If you cannot start a sub-agent, run the process yourself and add to Decisions: "Run inline: no sub-agent available".
+2. Record which files are already changed: run `git status --porcelain` in the feature folder, and in the repository if the task uses one.
+3. Start a sub-agent. Give it the paths of [executor.md](executor.md), the process file and the handoff, and name the tools the task needs, such as an MCP server. Tell it to follow "When you are a sub-agent".
+4. Wait until it has ended. It replies with the handoff path and its status only. Never start a second sub-agent for a task while one is still running.
+5. Check what it wrote. Run `git status --porcelain` again. A newly changed file that is not the handoff or an output the task names is an error. Record it in History and treat the attempt as failed.
+6. Check the handoff yourself: its status, its Steps table and the Validation in its Result. Look at a few of its findings. Never rely on the reply alone. Do not read every finding: the tasks that use them read them in their own step.
+7. If the handoff is `waiting_for_input`, continue the task inline. Act as the executor: ask the person, record the answer in the handoff and finish the process as [executor.md](executor.md) says. Add to Decisions: "Continued inline to ask the person".
+8. If the handoff is still `running` after the sub-agent ended, it stopped early. Close the handoff: set `status` to `failed` and `finishedAt` to now, and add an Errors entry: "The sub-agent ended without finishing". Then handle it as a failed attempt. See [Failure and retry](#failure-and-retry).
+9. If you cannot start a sub-agent, or it failed because a tool it needs is missing, start a new attempt and run it yourself. Add to Decisions: "Run inline:" and the reason. This attempt does not count as a retry.
+
+Never resume an earlier sub-agent. Its chat is not a source of truth. Continue from the handoff, with a new sub-agent or inline.
 
 Delegate one task at a time, like any other task.
 

@@ -130,9 +130,10 @@ When a session continues a handoff that is `running` or `waiting_for_input`:
 The orchestrator may start you to run one process, if the process has `delegate: true`. You are only the executor of one task attempt.
 
 - Read this file, the process file and the handoff the orchestrator gave you. Then run the process as above.
+- Before the first step, check that every tool the orchestrator named is available. If one is missing, set the status to `failed`, add an Errors entry "Tool unavailable:" with its name, and stop. Do not guess what the tool would have returned.
 - Do not run another task, change `workflow-execution.md`, or start another sub-agent.
-- Do not ask the person. If you cannot go on without an answer, write the question in the handoff, set the status to `waiting_for_input` and stop.
-- Write only the handoff and the outputs the task names. Do not change anything else.
+- Do not ask the person. If you cannot go on without an answer, write the question in the handoff, set the status to `waiting_for_input` and stop. The orchestrator continues the task in the main session.
+- Write only the handoff and the outputs the task names. Do not change anything else. The orchestrator checks this with `git status`.
 - Finish or fail the handoff as usual. Reply with only the handoff path and its status.
 
 ## Rules
