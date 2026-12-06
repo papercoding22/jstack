@@ -85,7 +85,7 @@ Example, after running `build-fe-feature`:
 ```text
 01-define-feature/
 ├── 01-collect-inputs/feature-sources.md      # What the agent should read and skip
-├── 01-collect-inputs/fingerprints/           # Figma frame metadata, to notice design changes
+├── 01-collect-inputs/design-snapshots/       # Metadata and a screenshot of each Figma frame read, to notice design changes
 ├── 02-analyze-and-clarify/feature-discovery.md  # What was learned from the sources
 └── 03-write-spec/feature-spec.md             # What the feature must do
 02-plan-implementation/

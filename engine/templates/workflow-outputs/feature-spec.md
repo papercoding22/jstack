@@ -77,9 +77,9 @@ Source: {{source}}
 
 ## UI states and screens
 
-| Screen | State | What the user sees | Source |
-|---|---|---|---|
-| {{screen}} | {{default, loading, empty, error or success}} | {{description}} | {{source, or "Proposed" if no design}} |
+| Screen | State | What the user sees | Source | AC |
+|---|---|---|---|---|
+| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{description}} | {{source, or "Proposed" if no design}} | {{acceptance criterion IDs that check it}} |
 
 ## Data and API needs
 

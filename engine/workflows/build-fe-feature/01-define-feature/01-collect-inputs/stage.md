@@ -73,7 +73,7 @@ A process is reusable. The task gives it the context for this stage. The output 
 |---|---|
 | `sources` | The result of `register-sources` |
 | `purpose` | Build the feature this folder is for, as named in `notes.md`, the ticket or the spec |
-| `fingerprintMethod` | For a Figma frame: call `get_metadata` with the frame's node ID. Save the output as `01-define-feature/01-collect-inputs/fingerprints/<node-id>.xml`, with `:` in the node ID written as `-`. The fingerprint is the first 12 characters of the file's SHA-256 hash |
+| `fingerprintMethod` | For a Figma frame: call `get_metadata` with the frame's node ID. Save the output as `01-define-feature/01-collect-inputs/design-snapshots/<node-id>.xml`, with `:` in the node ID written as `-`. The fingerprint is the first 12 characters of the file's SHA-256 hash. Also save a screenshot of the frame from `get_screenshot` as `<node-id>.png` in the same folder, so a person can check what the design showed without opening Figma |
 | `searchTerms` | Names for the feature, its screens or its fields that you gave in chat or `notes.md` |
 | `terms` | The Search terms table of `feature-sources.md` |
 | `focus` | The Focus table of `feature-sources.md`, then its TL;DR and Background Context |

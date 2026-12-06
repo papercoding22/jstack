@@ -37,15 +37,17 @@ How to fill this in:
 
 ## Findings
 
-| ID | Area | Finding | Source | From |
-|---|---|---|---|---|
-| D-1 | {{goal, scope, user flow, business rule, data and API or non-functional}} | {{one fact}} | {{SRC-ID and part}} | {{taskId/F-ID}} |
+| ID | Area | Finding | Screen | Source | From |
+|---|---|---|---|---|---|
+| D-1 | {{goal, scope, user flow, business rule, data and API or non-functional}} | {{one fact}} | {{the screen and state it appears in, or "no UI"}} | {{SRC-ID and part}} | {{taskId/F-ID}} |
 
 ## Screens and states
 
-| Screen | State | What the design shows | Components | Source |
-|---|---|---|---|---|
-| {{screen}} | {{default, loading, empty, error or success}} | {{description, or "Missing from design"}} | {{components}} | {{SRC-ID and frame}} |
+One row per screen and state: what the spec says next to what the design shows. Every row that is not `agree` has a gap in Conflicts and gaps.
+
+| Screen | State | Spec says | Design shows | Components | Match | Gap |
+|---|---|---|---|---|---|---|
+| {{screen}} | {{default, loading, empty, error, success, or a state a source names}} | {{finding IDs and a short summary, or "not covered"}} | {{SRC-ID and frame, a link to its screenshot in `design-snapshots/`, and a short summary, or "not shown"}} | {{components}} | {{agree, conflict, spec only, design only or missing in both}} | {{G-ID, or "-" for agree}} |
 
 ## Conflicts and gaps
 
